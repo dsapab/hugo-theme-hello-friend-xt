@@ -67,9 +67,11 @@
 {{- end }}
 
 <!-- Google Analytics internal template -->
-{{- if .Site.GoogleAnalytics }}
+<!-- This is not working properly with latest versions of Hugo, commenting out. -->
+<!-- {{- if .Site.GoogleAnalytics }}
     {{ template "_internal/google_analytics.html" . }}
 {{- end }}
+-->
 
 <!-- Plausible.io -->
 {{- if $.Site.Params.plausibleDataDomain }}
