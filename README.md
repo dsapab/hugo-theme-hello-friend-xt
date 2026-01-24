@@ -62,7 +62,7 @@ hugo mod init [your-website-git-url]
 
 Then you need to install the module:
 ```bash
-hugo mod get github.com/pablods90/hugo-theme-hello-friend-xt
+hugo mod get https://github.com/dsapab/hugo-theme-hello-friend-xt
 ```
 
 and in finally in your config file add:
@@ -70,9 +70,9 @@ and in finally in your config file add:
 ```toml
 [module]
   # this is needed when you fetch the theme as a submodule to your repo.
-  # replacements = "github.com/pablods90/hugo-theme-hello-friend -> themes/hello-friend"
+  # replacements = "github.com/dsapab/hugo-theme-hello-friend-xt -> themes/hello-friend"
 [[module.imports]]
-  path = 'github.com/pablods90/hugo-theme-hello-friend'
+  path = 'github.com/dsapab/hugo-theme-hello-friend-xt'
 ```
 
 If at any stage you update the theme repository, you will need to update local modules to pull the changes. You can do this as follows:
