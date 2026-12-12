@@ -6,7 +6,7 @@
                 {{ if .IsTranslated }}
                     {{ i18n "postAvailable" }}
                     {{ range .Translations }}
-                        <a href="{{ .Permalink }}"><span class="flag fi fi-{{ index $.Site.Data.langFlags (.Lang) }}"></span></a>
+                        <a href="{{ .Permalink }}"><span class="flag fi fi-{{ index hugo.Data.langFlags .Lang }}"></span></a>
                     {{ end}}
                 {{ end }}
                 </p>

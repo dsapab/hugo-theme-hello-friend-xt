@@ -17,10 +17,11 @@
 
 ::-webkit-scrollbar-thumb {
   background: #888;
+}
 
-  &:hover {
-    background: #dcdcdc;
-  }
+/* Not nested: CSS nesting can't target a pseudo-element parent, so `&:hover` would be dropped */
+::-webkit-scrollbar-thumb:hover {
+  background: #dcdcdc;
 }
 
 html {

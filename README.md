@@ -39,7 +39,7 @@ This is my extended version (XT), forked and inspired by the [hello-friend-ng](h
 
 ## How to start
 
-⚠️ **The theme needs at least Hugo **Extended** v0.90.x**.
+⚠️ **The theme needs at least Hugo v0.158.0.** Any edition works: the styles are plain CSS bundled by Hugo's own [`css.Build`](https://gohugo.io/functions/css/build/), so you don't need Hugo Extended, Dart Sass or Node.
 
 Therea are basically three main ways of installing and using themes in Hugo, being the [hugo modules](https://gohugo.io/hugo-modules/use-modules/) the most recommended approach. You can also choose **one of the 3 possibilities** to install the theme:
 
@@ -117,7 +117,7 @@ Note: There are more options to configure. Take a look into the `config.toml` in
 ``` toml
 baseurl      = "localhost"
 title        = "My Blog"
-languageCode = "en-us"
+locale = "en-us"
 theme        = "hello-friend-ng"
 pagination.pagerSize     = 10
 
@@ -264,7 +264,14 @@ Nothing here at the moment! 🚀
 
 ## How to edit the theme
 
-Just edit it. You don't need any node stuff! Single branches can be created for serving different websites, in case you need to re-use this theme with small changes. Nevertheless, I encourage you to use the local directories in your site for overriding the theme default layouts.
+Just edit it. You don't need any node stuff!
+
+The styles live in `assets/css/` as plain CSS with native nesting. `main.css` imports the rest in cascade order, and `css.Build` bundles, minifies and fingerprints them at build time, flattening the nesting for older browsers. A few things to keep in mind if you are used to Sass:
+
+* Colors and sizes are CSS custom properties in `variables.css`. Breakpoints are written out in each `@media` query (`max-width: 684px` for phones, `900px` for tablets), since media queries can't read `var()`.
+* Nesting works like Sass for `&.class`, `&:hover`, `[data-theme=dark] &` and nested `@media`, but not for building class names (`&__inner`). Write the full selector instead.
+* A nested rule under a selector list is wrapped in `:is()`, which takes the highest specificity in the list. That's why the button rules write out `button`, `.button` and `a.button` separately.
+* Fonts in `assets/fonts/` are published with fingerprinted names. The flag icons are a separate stylesheet, only loaded on translated pages. Single branches can be created for serving different websites, in case you need to re-use this theme with small changes. Nevertheless, I encourage you to use the local directories in your site for overriding the theme default layouts.
 
 
 ## Licence
