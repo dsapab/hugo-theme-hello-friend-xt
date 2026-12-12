@@ -14,7 +14,7 @@
 
           {{ if .IsTranslated }} | {{ i18n "postAvailable" }}
             {{ range .Translations }}
-                <a href="{{ .Permalink }}"><span class="flag fi fi-{{ index $.Site.Data.langFlags (.Lang) }}"></span></a>
+                <a href="{{ .Permalink }}"><span class="flag fi fi-{{ index hugo.Data.langFlags .Lang }}"></span></a>
             {{ end}}
           {{ end }}
         </p>
@@ -25,7 +25,7 @@
           <a href="{{ .Permalink }}">{{ .Title | markdownify }}</a>
         </h1>
 
-        {{ with .Params.Description }}
+        {{ with .Description }}
           <div class="post-excerpt">{{ . }}</div>
         {{ end }}
 
@@ -128,7 +128,7 @@
       {{ if .Site.Config.Services.Disqus.Shortname }}
         {{ if not (eq .Params.Comments "false") }}
           <div id="comments">
-            {{ template "_internal/disqus.html" . }}
+            {{ partial "disqus.html" . }}
           </div>
         {{ end }}
       {{ end }}

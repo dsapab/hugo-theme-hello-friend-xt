@@ -5,7 +5,7 @@
 {{ end }}
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta name="author" content="{{ if .Params.author }}{{ .Params.author }}{{ else }}{{ range .Site.Params.Author }}{{ . }} {{ end }}{{ end }}">
-<meta name="description" content="{{ if .IsHome }}{{ .Site.Params.homeSubtitle }}{{ else }}{{ if .Params.Description }}{{ .Params.Description }}{{ else }}{{ .Summary | plainify }}{{ end }}{{ end }}" />
+<meta name="description" content="{{ if .IsHome }}{{ .Site.Params.homeSubtitle }}{{ else }}{{ with .Description }}{{ . }}{{ else }}{{ .Summary | plainify }}{{ end }}{{ end }}" />
 <meta name="keywords" content="{{ .Site.Params.keywords }}{{ if .Params.tags }}{{ range .Params.tags }}, {{ . }}{{ end }}{{ end }}" />
 <meta name="robots" content="noodp" />
 <meta name="theme-color" content="{{ .Site.Params.themeColor }}" />
@@ -22,10 +22,24 @@
 {{ end }}
 
 <!-- CSS -->
-{{ $opts := dict "transpiler" "libsass" "targetPath" "main.css" "outputStyle" "compressed" "enableSourceMap" true }}
-{{ with resources.Get "scss/main.scss" | toCSS $opts | minify | fingerprint }}
+{{- /* Plain CSS bundled by css.Build (Hugo v0.158.0+): resolves @import, lowers native nesting for older browsers, minifies. */}}
+{{- $cssOpts := dict
+  "minify" true
+  "targetPath" "main.css"
+  "target" (slice "chrome115" "edge115" "firefox116" "ios16.4" "safari16.4")
+}}
+{{ with resources.Get "css/main.css" | css.Build $cssOpts | fingerprint }}
   <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
 {{ end }}
+
+{{- /* Flag icons are only used to link a post's translations, so load them only on those pages.
+       The SVGs stay in static/flags and are referenced as ../flags/ from /css/. */}}
+{{- if and .IsPage .IsTranslated }}
+  {{- $flagOpts := dict "minify" true "targetPath" "css/flag-icons.css" "externals" (slice "../flags/*") }}
+  {{- with resources.Get "css/flag-icons.css" | css.Build $flagOpts | fingerprint }}
+  <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
+  {{- end }}
+{{- end }}
 
 
 {{ range $val := $.Site.Params.customCSS }}
@@ -37,11 +51,11 @@
 <!-- Icons -->
 {{- partial "favicons.html" . }}
 
-{{ template "_internal/schema.html" . }}
-{{ template "_internal/twitter_cards.html" . }}
+{{ partial "schema.html" . }}
+{{ partial "twitter_cards.html" . }}
 
 {{ if isset .Site.Taxonomies "series" }}
-    {{ template "_internal/opengraph.html" . }}
+    {{ partial "opengraph.html" . }}
 {{ end }}
 
 {{ range .Params.categories }}
@@ -64,13 +78,13 @@
 {{ end }}
 
 <!-- Custom head tags -->
-{{- if templates.Exists "partials/extra-head.html" -}}
+{{- if templates.Exists "_partials/extra-head.html" -}}
     {{ partial "extra-head.html" . }}
 {{- end }}
 
 <!-- Google Analytics internal template -->
 {{- if .Site.Config.Services.GoogleAnalytics.ID }}
-    {{ template "_internal/google_analytics.html" . }}
+    {{ partial "google_analytics.html" . }}
 {{- end }}
 
 <!-- Plausible.io -->

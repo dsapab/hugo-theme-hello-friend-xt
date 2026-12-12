@@ -1,0 +1,7 @@
+# Theme module configuration.
+# Hugo merges this into the site's configuration when the theme is imported.
+
+[module]
+  [module.hugoVersion]
+    # css.Build (plain CSS bundling, no Sass) was added in Hugo v0.158.0.
+    min = "0.158.0"
