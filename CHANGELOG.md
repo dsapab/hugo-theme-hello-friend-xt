@@ -16,6 +16,7 @@
 - Fix builds for translated posts, which failed on `.Site.Data` (removed in Hugo v0.156.0). Use `hugo.Data` instead
 - Replace deprecated `.Params.Description` with `.Description`, and `.Site.LanguageCode` with `.Site.Language.Locale` in the RSS template
 - Fix the `extra-head.html` hook lookup for the new `_partials` folder
+- Only link favicon files the site actually provides. Sites without `site.webmanifest` no longer get a 404 in the browser console on every page load
 - Add `go.mod` and a theme `hugo.toml` declaring the minimum Hugo version, and drop `min_version` from `theme.toml`
 - Use `locale` instead of the deprecated `languageCode` in the example site and README
 - Document the CSS setup and its gotchas for Sass users in the README

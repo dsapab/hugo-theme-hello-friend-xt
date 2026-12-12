@@ -1,7 +1,22 @@
+{{- /* Favicons are provided by the site, not the theme. Only link the files that exist in
+       the site's static folder, so browsers don't request missing ones (e.g. a 404 on
+       site.webmanifest in the console on every page load). */}}
+{{- if os.FileExists "static/apple-touch-icon.png" }}
     <link rel="apple-touch-icon" sizes="180x180" href="{{"apple-touch-icon.png" | relURL}}">
+{{- end }}
+{{- if os.FileExists "static/favicon-32x32.png" }}
     <link rel="icon" type="image/png" sizes="32x32" href="{{"favicon-32x32.png" | relURL}}">
+{{- end }}
+{{- if os.FileExists "static/favicon-16x16.png" }}
     <link rel="icon" type="image/png" sizes="16x16" href="{{"favicon-16x16.png" | relURL}}">
+{{- end }}
+{{- if os.FileExists "static/site.webmanifest" }}
     <link rel="manifest" href="{{"site.webmanifest" | relURL}}">
+{{- end }}
+{{- if os.FileExists "static/safari-pinned-tab.svg" }}
     <link rel="mask-icon" href="{{"safari-pinned-tab.svg" | relURL}}" color="{{.Site.Params.favicon.mask}}">
+{{- end }}
+{{- if os.FileExists "static/favicon.ico" }}
     <link rel="shortcut icon" href="{{"favicon.ico" | relURL}}">
+{{- end }}
     <meta name="msapplication-TileColor" content="{{.Site.Params.favicon.msapplication}}">
