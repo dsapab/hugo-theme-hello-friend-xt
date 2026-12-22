@@ -1,14 +1,18 @@
 # Hello Friend XT
 
-This is my extended version (XT), forked and inspired by the [hello-friend-ng](https://github.com/rhazdon/hugo-theme-hello-friend-ng) theme. Big kudos for the amazing work and contributions! I will keep my own fork as I may add new features and capabilities in the future, but I will try to keep this project in sync with the up-stream as much as possible.
+An extended version (XT) of the [hello-friend-ng](https://github.com/rhazdon/hugo-theme-hello-friend-ng) theme for Hugo. Big thanks to [Djordje Atlialp](https://github.com/rhazdon) and all the original contributors for their work on `hello-friend-ng`.
+
+Upstream is no longer actively maintained, so this repository was detached from the fork network and is now maintained independently here (with occasional cherry-picks if anything lands upstream). The repository has been updated to improve AI-assisted collaboration. Refer to [AGENTS.md](AGENTS.md) for repo structure, build commands, and CSS/theme-switching gotchas.
 
 
 ## Table of Contents
 
 - [Features](#features)
 - [How to start](#how-to-start)
+- [How to configure](#how-to-configure)
+- [Upgrading from SCSS](#upgrading-from-scss)
 - [A few extra details](#a-few-extra-details)
-  - [Built in shortcodes](#built-in-shortcodes)
+  - [Built-in shortcodes](#built-in-shortcodes)
     - [image](#image)
   - [Code highlighting](#code-highlighting)
   - [Favicon](#favicon)
@@ -24,7 +28,7 @@ This is my extended version (XT), forked and inspired by the [hello-friend-ng](h
 
 ## Features
 
-- Theming: **dark/light mode**, depending on your system preferences or the users choice
+- Theming: **dark/light mode**, depending on your system preferences or the user's choice
 - Great reading experience thanks to [**Inter font**](https://rsms.me/inter/), made by [Rasmus Andersson](https://rsms.me/about/)
 - Nice code highlighting thanks to [**PrismJS**](https://prismjs.com)
 - An easy way to modify the theme with Hugo tooling
@@ -41,7 +45,7 @@ This is my extended version (XT), forked and inspired by the [hello-friend-ng](h
 
 ⚠️ **The theme needs at least Hugo v0.158.0.** Any edition works: the styles are plain CSS bundled by Hugo's own [`css.Build`](https://gohugo.io/functions/css/build/), so you don't need Hugo Extended, Dart Sass or Node.
 
-Therea are basically three main ways of installing and using themes in Hugo, being the [hugo modules](https://gohugo.io/hugo-modules/use-modules/) the most recommended approach. You can also choose **one of the 3 possibilities** to install the theme:
+There are three main ways of installing and using themes in Hugo, with [Hugo Modules](https://gohugo.io/hugo-modules/use-modules/) being the recommended approach:
 
 1. as Hugo Module (**recommended**)
 2. as a standalone local directory
@@ -49,7 +53,7 @@ Therea are basically three main ways of installing and using themes in Hugo, bei
 
 ### Install theme as Hugo Module
 
-This is the most recommended way as uses Go engine for handling dependencies, which is very well integrated with GitHub. It is the most efficient and clean method for including a remote theme. If you don't intend to apply radical changes to the theme, use this approach.
+This is the recommended way as it uses Go modules for handling dependencies, which integrates cleanly with GitHub. It is the most efficient method for including a remote theme. If you don't intend to apply radical changes to the theme, use this approach.
 
 ```bash
 # If this is the first time you're using Hugo Modules
@@ -60,12 +64,12 @@ This is the most recommended way as uses Go engine for handling dependencies, wh
 hugo mod init [your-website-git-url]
 ```
 
-Then you need to install the module:
+Then install the module:
 ```bash
-hugo mod get https://github.com/dsapab/hugo-theme-hello-friend-xt
+hugo mod get github.com/dsapab/hugo-theme-hello-friend-xt
 ```
 
-and in finally in your config file add:
+And finally, add this to your config file:
 
 ```toml
 [module]
@@ -93,19 +97,19 @@ then please try to remove `theme = "hello-friend"` from your config file.
 ### Install theme locally
 
 ```bash
-git clone https://github.com/pablods90/hugo-theme-hello-friend-xt.git themes/hello-friend
+git clone https://github.com/dsapab/hugo-theme-hello-friend-xt.git themes/hello-friend-xt
 ```
 
-This will clone the repository directly to the `themes/hello-friend` directory. This is good for local development as well as integrating the theme itself as part of your website.
+This will clone the repository directly to the `themes/hello-friend-xt` directory. This is good for local development as well as integrating the theme itself as part of your website.
 
 
 ### Install theme as a submodule
 
 ```bash
-git submodule add -f https://github.com/pablods90/hugo-theme-hello-friend-xt.git themes/hello-friend
+git submodule add -f https://github.com/dsapab/hugo-theme-hello-friend-xt.git themes/hello-friend-xt
 ```
 
-This will install the repository as a sub-module in the `themes/hello-friend` directory. I do not encourage this approach, as dealing with git sub-modules is not optimal and requires extra steps and two nested repositories. If you intend to keep the theme decoupled, my advice would be to use Hugo Modules (step 1).
+This will install the repository as a submodule in the `themes/hello-friend-xt` directory. I do not encourage this approach, as dealing with git submodules is not optimal and requires extra steps and two nested repositories. If you intend to keep the theme decoupled, my advice would be to use Hugo Modules (step 1).
 
 
 ## How to configure
@@ -114,12 +118,13 @@ The theme doesn't require any advanced configuration. Just copy the following co
 To see all possible configurations, [check the docs](docs/config.md).
 Note: There are more options to configure. Take a look into the `config.toml` in `exampleSite`.
 
-``` toml
+```toml
 baseurl      = "localhost"
 title        = "My Blog"
-locale = "en-us"
-theme        = "hello-friend-ng"
-pagination.pagerSize     = 10
+locale       = "en-us"
+# Omit `theme` when installing as a Hugo Module
+theme        = "hello-friend-xt"
+pagination.pagerSize = 10
 
 [params]
   dateform        = "Jan 2, 2006"
@@ -151,7 +156,7 @@ pagination.pagerSize     = 10
 
 [languages]
   [languages.en]
-    title = "Hello Friend NG"
+    title = "Hello Friend XT"
     keywords = ""
     copyright = '<a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>'
     readOtherPosts = "Read other posts"
@@ -160,7 +165,7 @@ pagination.pagerSize     = 10
     subtitle  = "A simple theme for Hugo"
 
     [languages.en.params.logo]
-      logoText = "hello friend ng"
+      logoText = "hello friend xt"
       logoHomeLink = "/"
     # or
     #
@@ -187,6 +192,21 @@ pagination.pagerSize     = 10
     parent      = "parent"
 ```
 
+## Upgrading from SCSS
+
+Since commit `500ed9d` (Hugo v0.170+ support), the theme replaced its SCSS sources with plain CSS in `assets/css/` bundled by Hugo's `css.Build`.
+
+- **Style overrides:** Any site override under `assets/scss/` (for example, `assets/scss/_variables.scss`) will silently stop taking effect. Override `assets/css/variables.css` instead, or override the CSS custom properties in `:root` via `params.customCSS`:
+
+  ```css
+  :root {
+    --dark-background: #1a1b1e;
+    --light-color: #111;
+  }
+  ```
+
+- **Custom head partial:** Layouts moved to Hugo's v0.146+ directory structure. If your site used `layouts/partials/extra-head.html`, move it to `layouts/_partials/extra-head.html`.
+
 ## A few extra details
 
 ### Built-in shortcodes
@@ -210,7 +230,7 @@ Example:
 
 ### Code highlighting
 
-By default the theme is using PrismJS to color your code syntax. All you need to do is to wrap you code like this:
+By default the theme is using PrismJS to color your code syntax. All you need to do is wrap your code like this:
 
 <pre>
 ``` html
@@ -226,7 +246,7 @@ Check the [docs](docs/favicons.md).
 
 You wrote an article and recorded it? Or do you have a special music that you would like to put on a certain article? Then you can do this now without further ado.
 
-In your article add to your front matters part:
+In your article add to your front matter:
 
 ```yaml
 audio: path/to/file.mp3
@@ -271,7 +291,9 @@ The styles live in `assets/css/` as plain CSS with native nesting. `main.css` im
 * Colors and sizes are CSS custom properties in `variables.css`. Breakpoints are written out in each `@media` query (`max-width: 684px` for phones, `900px` for tablets), since media queries can't read `var()`.
 * Nesting works like Sass for `&.class`, `&:hover`, `[data-theme=dark] &` and nested `@media`, but not for building class names (`&__inner`). Write the full selector instead.
 * A nested rule under a selector list is wrapped in `:is()`, which takes the highest specificity in the list. That's why the button rules write out `button`, `.button` and `a.button` separately.
-* Fonts in `assets/fonts/` are published with fingerprinted names. The flag icons are a separate stylesheet, only loaded on translated pages. Single branches can be created for serving different websites, in case you need to re-use this theme with small changes. Nevertheless, I encourage you to use the local directories in your site for overriding the theme default layouts.
+* Fonts in `assets/fonts/` are published with fingerprinted names. The flag icons are a separate stylesheet, only loaded on translated pages. For site-specific tweaks, prefer overriding theme layouts or `assets/css/variables.css` in your own site repository.
+
+For full repository structure, example site commands, and theme-switching details, see [AGENTS.md](AGENTS.md).
 
 
 ## Licence
