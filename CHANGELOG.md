@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026.12.22
+
+- Detach repository from the `hello-friend-ng` fork network, rename default branch from `master` to `main`, reset `dev`, and add an `upstream-sync` mirror branch
+- Add `AGENTS.md` with repo structure, build commands, and CSS/theme-switching gotchas for coding agents
+- Reorganise `README.md` into a lean getting-started guide with linkable installation subsections and an Upgrading from SCSS section
+- Add `docs/README.md` index, `docs/content-features.md`, and `docs/editing.md`
+- Replace the obsolete `docs/config.md` (`paginate` stub) with the full configuration example
+- Regenerate `docs/svgs.md` from `layouts/_partials/svg.html` with all 100 exact, case-sensitive icon names, and note in `docs/favicons.md` that every favicon file is optional
+
 ## 2026.12.12.22.34
 
 - Support Hugo v0.170.0 and later, which removed LibSass and the extended edition. The theme now needs Hugo v0.158.0 or later, in any edition

@@ -12,4 +12,4 @@ Use [RealFaviconGenerator](https://realfavicongenerator.net/) to generate favico
 - `safari-pinned-tab.svg`
 - `site.webmanifest`
 
-Every file is optional — the theme only emits `<link>` / `<meta>` tags for favicon files that actually exist in your site.
+Every file is optional. The theme only emits `<link>` and `<meta>` tags for favicon files that exist in your site.

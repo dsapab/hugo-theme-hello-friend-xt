@@ -18,7 +18,7 @@ Properties:
 
 - `src` (required)
 - `alt` (optional)
-- `position` (optional, default: `left`; options: `left`, `center`, `right`)
+- `position` (optional, default `left`, options `left`, `center`, `right`)
 - `style` (optional)
 
 Example:
@@ -39,7 +39,7 @@ The theme uses [PrismJS](https://prismjs.com) for syntax highlighting. Wrap code
 
 ## Mermaid diagrams
 
-Fenced `mermaid` code blocks are rendered automatically using Mermaid.js (loaded from jsDelivr only on pages that contain a diagram):
+Fenced `mermaid` code blocks render automatically using Mermaid.js, loaded from jsDelivr only on pages that contain a diagram:
 
 ````markdown
 ```mermaid
