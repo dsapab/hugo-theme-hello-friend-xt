@@ -1,0 +1,76 @@
+# Agent notes
+
+Hugo theme, plain CSS and vanilla JS. There is no Sass, Node or package manager: do not add one. The minimum Hugo version is v0.158.0 (set in `hugo.toml`, needed for `css.Build`), and any edition works.
+
+## Structure
+
+| Path | Contents |
+|---|---|
+| `assets/css/` | Styles. `main.css` is the entry point, and its import order is the cascade order |
+| `assets/css/variables.css` | Colours and sizes as custom properties |
+| `assets/css/flag-icons.css` | Separate bundle, loaded only on translated pages |
+| `assets/js/` | `main.js` (theme switching), `menu.js` (mobile menu), `prism.js` (vendored, do not edit) |
+| `layouts/` | Templates in the Hugo v0.146+ layout: `_partials`, `_shortcodes`, `_markup` |
+| `layouts/_partials/head.html` | Builds the CSS with `css.Build` |
+| `layouts/_partials/javascript.html` | Concatenates, minifies and fingerprints the JS |
+| `i18n/` | UI strings, one file per language |
+| `exampleSite/` | Site used to check changes |
+| `docs/` | User documentation for config, favicons and icons |
+
+New stylesheets must be imported in `main.css`. New scripts must be added to the `slice` in `javascript.html`.
+
+## Run and check
+
+Run from the repo root. `--theme` is required because the theme name in `exampleSite/config.toml` does not match the directory name.
+
+```bash
+# Preview with live reload
+hugo server --source exampleSite --themesDir ../.. --theme "$(basename "$PWD")"
+
+# Check: must exit 0. Warnings, including deprecations, fail the build
+hugo --source exampleSite --themesDir ../.. --theme "$(basename "$PWD")" --printPathWarnings --panicOnWarning
+```
+
+The theme toggle is off in the example site. Prefix either command with `HUGO_PARAMS_ENABLETHEMETOGGLE=true` to turn it on.
+
+There are no automated tests. For visual changes, check in a browser: light and dark, toggle on and off, and widths around 684px and 900px.
+
+## Gotchas
+
+### Theme switching
+
+Every themed colour has to work in two modes:
+
+- **Toggle off (default):** `data-theme` is never set. Only `@media (prefers-color-scheme: ...)` applies.
+- **Toggle on (`params.enableThemeToggle`):** `main.js` sets `data-theme="dark|light"` on `<html>`, from `localStorage.theme` or else the OS preference. This must override the media queries.
+
+So a themed rule needs a default, both media queries and both attribute selectors:
+
+```css
+.example {
+  color: var(--light-color);
+
+  @media (prefers-color-scheme: dark) { color: var(--dark-color); }
+  @media (prefers-color-scheme: light) { color: var(--light-color); }
+  [data-theme=dark] & { color: var(--dark-color); }
+  [data-theme=light] & { color: var(--light-color); }
+}
+```
+
+Clicking the toggle saves the choice and reloads the page.
+
+### CSS nesting
+
+- **Selector lists raise specificity.** Nesting under `button, .button, a.button` wraps the list in `:is()`, which gives every item the specificity of `a.button`. When the items differ in specificity, write the selectors out in full, as `buttons.css` does.
+- **No Sass-style name building.** `&__inner` does not work. Write `.header__inner`.
+
+### Breakpoints
+
+Media queries cannot read `var()`. Write the values directly: `(max-width: 684px)` for phones, `(max-width: 900px)` for tablets. `--phoneWidth` and `--tabletWidth` in `variables.css` exist for JavaScript, so keep them in sync with the CSS.
+
+## Workflow
+
+- Work on `dev`, or on a branch from it. `main` is the default branch.
+- `upstream-sync` mirrors the original theme. Never commit to it. Cherry-pick from it into `dev`.
+- Update `CHANGELOG.md` for changes that affect users, and `README.md` or `docs/` when options change.
+- Do not commit generated output (`public/`, `resources/`).
