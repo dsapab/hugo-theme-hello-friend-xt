@@ -1,0 +1,49 @@
+name: Demo
+
+on:
+  push:
+    branches: [dev]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time, and never interrupt one
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # The all-options build reads git history
+
+      - name: Install the latest Hugo
+        run: make -C exampleSite install
+
+      - name: Check before deploying
+        run: make -C exampleSite check
+
+      - name: Read the Pages address
+        id: pages
+        uses: actions/configure-pages@v6
+
+      - name: Build the demo
+        run: make -C exampleSite build BASE_URL="${{ steps.pages.outputs.base_url }}/"
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: exampleSite/public
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v5

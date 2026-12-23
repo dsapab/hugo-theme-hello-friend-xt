@@ -3,6 +3,7 @@
 ## 2026.12.23.16.16
 
 - Audio paths without a leading slash now work, so the player finds its files on sites hosted in a subfolder. Paths that start with `/` behave as before. The docs now recommend `cover`, `images` and `audio` paths without the leading slash
+- Add CI on `main` and `dev`, with the minimum supported Hugo and the latest release, and publish the example site from `dev` as a [live demo](https://dsapab.github.io/hugo-theme-hello-friend-xt/)
 
 ## 2026.12.23.15.14
 

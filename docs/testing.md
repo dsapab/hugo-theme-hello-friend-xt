@@ -12,6 +12,19 @@ make serve   # preview for the browser checks
 
 This catches template errors, deprecated Hugo features, clashing paths, invalid LaTeX and broken `ref` links. It does **not** catch a wrong menu URL, a missing image or audio file, or anything that looks wrong, so check those in a browser.
 
+## Continuous integration
+
+GitHub Actions runs the same `make` targets, so you can reproduce a failure locally.
+
+| Workflow | Runs on | Does |
+|---|---|---|
+| [CI](../.github/workflows/ci.yml) | Pushes and pull requests to `main` and `dev` | `make check` with Hugo v0.158.0, the minimum supported version, and with the latest release |
+| [Demo](../.github/workflows/pages.yml) | Pushes to `dev` | `make check` with the latest Hugo, then publishes the [live demo](https://dsapab.github.io/hugo-theme-hello-friend-xt/) |
+
+The live demo always shows `dev`, not `main`. If the check fails, the previous demo stays online.
+
+A new Hugo release can break the "latest" build without any change in this repository. That is deliberate, because it shows what users will hit when they update.
+
 ## What covers each feature
 
 | Feature | Where |

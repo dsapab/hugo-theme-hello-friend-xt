@@ -15,6 +15,7 @@ Hugo theme, plain CSS and vanilla JS. There is no Sass, Node or package manager:
 | `layouts/_partials/javascript.html` | Concatenates, minifies and fingerprints the JS |
 | `i18n/` | UI strings, one file per language |
 | `exampleSite/` | Demo and test site |
+| `.github/workflows/` | `ci.yml` checks `main` and `dev`, `pages.yml` publishes the demo from `dev` |
 | `docs/` | User documentation for config, content, editing, icons and testing |
 
 New stylesheets must be imported in `main.css`. New scripts must be added to the `slice` in `javascript.html`.
@@ -33,6 +34,8 @@ make -C exampleSite check
 ```
 
 The theme toggle is on in the example site. Prefix the preview command with `HUGO_PARAMS_ENABLETHEMETOGGLE=false` to turn it off.
+
+CI runs the same check with the minimum and the latest Hugo, and pushes to `dev` publish the live demo (see `docs/testing.md`). When the minimum version changes, update `hugo.toml`, `.github/workflows/ci.yml`, `exampleSite/Makefile` and the docs that mention it.
 
 There are no other automated tests, and do not add test scripts or tools. The build does not catch wrong menu URLs or missing images and audio. For visual changes, follow the browser checks in `docs/testing.md`.
 

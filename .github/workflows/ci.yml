@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main, dev]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A new push replaces the run in progress for the same branch or PR
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Hugo ${{ matrix.hugo }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # The first is the minimum supported version. Keep it in step with hugo.toml
+        hugo: [v0.158.0, latest]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # The all-options build reads git history
+
+      - name: Install Hugo
+        run: make -C exampleSite install HUGO_VERSION=${{ matrix.hugo }}
+
+      - name: Build the example site, failing on warnings
+        run: make -C exampleSite check
