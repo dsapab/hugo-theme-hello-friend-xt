@@ -53,7 +53,7 @@
           {{ range cond (reflect.IsSlice .) . (slice .) }}
           <div class="post-audio">
             <audio controls>
-              <source src="{{ . }}">
+              <source src="{{ if strings.HasPrefix . "/" }}{{ . }}{{ else }}{{ . | absURL }}{{ end }}">
             </audio>
           </div>
           {{ end }}

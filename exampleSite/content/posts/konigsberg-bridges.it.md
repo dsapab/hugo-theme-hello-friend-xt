@@ -5,9 +5,9 @@ description = "Sette ponti, una passeggiata e un articolo spesso considerato il 
 tags = ["teoria dei grafi", "topologia"]
 categories = ["rompicapi"]
 series = ["Eulero"]
-cover = "/img/konigsberg-bridges.svg"
+cover = "img/konigsberg-bridges.svg"
 coverCaption = "Mappa semplificata, non in scala. Le lettere seguono [Hopkins e Wilson](https://bez.unibas.ch/fileadmin/user_upload/bez/Koenigsberg.pdf)."
-images = ["/img/konigsberg-bridges.png"]
+images = ["img/konigsberg-bridges.png"]
 [author]
   name = "Jane Doe"
 +++

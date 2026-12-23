@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2026.12.23.16.16
+
+- Audio paths without a leading slash now work, so the player finds its files on sites hosted in a subfolder. Paths that start with `/` behave as before. The docs now recommend `cover`, `images` and `audio` paths without the leading slash
+
 ## 2026.12.23.15.14
 
 - Add equations: LaTeX becomes MathML at build time, with no JavaScript or CDN. Sites opt in with Goldmark's passthrough extension (see [Content features](docs/content-features.md#equations)). **Sites that already enable passthrough for client-side KaTeX or MathJax now get MathML instead.** The docs show how to keep the old behaviour
