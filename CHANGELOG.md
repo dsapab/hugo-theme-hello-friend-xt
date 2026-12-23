@@ -3,11 +3,13 @@
 ## 2026.12.22
 
 - Detach repository from the `hello-friend-ng` fork network, rename default branch from `master` to `main`, reset `dev`, and add an `upstream-sync` mirror branch
+- Remove Commento support (hosted service at commento.io offline since December 2025, see [Disfora](https://disfora.com/commento-alternative); code unmaintained since February 2021, see the last commit on [GitLab](https://gitlab.com/commento/commento) and the [GitHub mirror](https://github.com/adtac/commento)). The maintained successor is [Comentario](https://gitlab.com/comentario/comentario). Keep Utterances ([utterance/utterances](https://github.com/utterance/utterances)), dormant since August 2024 but still operational
 - Add `AGENTS.md` with repo structure, build commands, and CSS/theme-switching gotchas for coding agents
 - Reorganise `README.md` into a lean getting-started guide with linkable installation subsections and an Upgrading from SCSS section
 - Add `docs/README.md` index, `docs/content-features.md`, and `docs/editing.md`
 - Replace the obsolete `docs/config.md` (`paginate` stub) with the full configuration example
 - Regenerate `docs/svgs.md` from `layouts/_partials/svg.html` with all 100 exact, case-sensitive icon names, and note in `docs/favicons.md` that every favicon file is optional
+- Refresh `exampleSite/`: fix `theme` name and remove dead pre-Goldmark settings in `config.toml`, enable theme toggle, fix `/about/` page collision (`about/_index.md`), replace the 2014 boilerplate posts with 2026 EN/FR demo posts, remove stale committed `resources/`, and add `exampleSite/Makefile` and `exampleSite/README.md`
 
 ## 2026.12.12.22.34
 

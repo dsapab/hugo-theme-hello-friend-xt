@@ -29,7 +29,7 @@ Upstream is no longer actively maintained, so this repository was detached from 
 - Multi-language menu with flag icons loaded only on translated pages
 - Audio support in posts (thanks to [@talbotp](https://github.com/talbotp))
 - Social icons (100 built-in) and sharing buttons
-- Comments via [Commento](https://commento.io), [Utterances](https://utteranc.es/), and Disqus
+- Comments via [Utterances](https://utteranc.es/) and Disqus
 - Analytics via [Plausible](https://plausible.io) (thanks to [@Joffcom](https://github.com/Joffcom)) and Google Analytics
 
 ## Installation

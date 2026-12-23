@@ -1,12 +1,9 @@
 baseURL = "https://example.com"
-title   = "Hello Friend NG"
-locale = "en-us"
-theme = "hello-friend-ng"
+title   = "Hello Friend XT"
+locale  = "en-us"
+theme   = "hugo-theme-hello-friend-xt"
 
-PygmentsCodeFences = true
-PygmentsStyle = "monokai"
-
-copyright = "This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License." # This message is only used by the RSS template.
+copyright = "This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License." # Used by the RSS template.
 
 archetypeDir = "archetypes"
 contentDir   = "content"
@@ -31,23 +28,19 @@ disableHugoGeneratorInject = false
 [pagination]
   disableAliases = false
   pagerSize = 20
-  path = 'page'
+  path = "page"
 
 [services]
   [services.rss]
-      # Maximum number of items in the RSS feed.
-      limit = 42
-      
-#   [services.disqus]
-#     shortname = 'your-disqus-shortname'
-#   [services.googleAnalytics]
-#     ID = 'G-MEASUREMENT_ID'
+    limit = 42
+
+  # [services.disqus]
+  #   shortname = "your-disqus-shortname"
+  # [services.googleAnalytics]
+  #   ID = "G-MEASUREMENT_ID"
 
 [permalinks]
   posts = "/posts/:year/:month/:title/"
-
-[blackfriday]
-  hrefTargetBlank = true
 
 [taxonomies]
   tag      = "tags"
@@ -61,88 +54,62 @@ disableHugoGeneratorInject = false
   dateformNumTime = "2006-01-02 15:04"
 
   # Metadata mostly used in document's head
-  # 
-  description = "Nice theme for homepages and blogs"
-  keywords = ""
-  images = [""]
+  description = "A simple theme for Hugo homepages and blogs"
+  keywords    = ""
+  images      = [""]
 
-  # Home subtitle of the index page.
-  #
-  homeSubtitle = "Hello Friend NG"
+  # Home subtitle of the index page
+  homeSubtitle = "Hello Friend XT"
 
   # Set a background for the homepage
   # backgroundImage = "assets/images/background.jpg"
 
-  # Prefix of link to the git commit detail page. GitInfo must be enabled.
-  #
+  # Prefix of link to the git commit detail page (requires enableGitInfo = true)
   # gitUrl = ""
 
-  # Set disableReadOtherPosts to true in order to hide the links to other posts.
-  #
+  # Hide links to other posts at the bottom of a post
   disableReadOtherPosts = false
 
-  # Enable theme toggle
-  # 
-  # This options enables the theme toggle for the theme. 
-  # Per default, this option is off. 
-  # The theme is respecting the prefers-color-scheme of the operating system. 
-  # With this option on, the page user is able to set the scheme he wants. 
-  enableThemeToggle = false
+  # Enable manual light/dark theme toggle (off by default; follows OS prefers-color-scheme)
+  enableThemeToggle = true
 
-  # Sharing buttons
-  #
-  # There are a lot of buttons preconfigured. If you want to change them,
-  # generate the buttons here: https://sharingbuttons.io
-  # and add them into your own `layouts/partials/sharing-buttons.html`
-  #
+  # Sharing buttons. Generate button HTML at https://sharingbuttons.io
+  # and override layouts/_partials/sharing-buttons.html in your site.
   enableSharingButtons = true
 
-  # Reading time
-  #
-  # This option enables reading time part on post info
-  #
+  # Show reading time on posts
   enableReadingTime = true
 
-  # Global language menu
-  #
-  # Enables the global language menu.
-  #
+  # Show global language switcher in the header
   enableGlobalLanguageMenu = true
 
-  # Integrate Javascript files or stylesheets by adding the url to the external assets or by
-  # linking local files with their path relative to the static folder, e.g. "css/styles.css"
-  #
+  # Extra stylesheets or scripts (paths relative to static/ or external URLs)
   customCSS = []
   customJS  = []
 
-  # Integrate Plausible.io
-  # plausibleDataDomain = 'test.com'
-  # plausibleScriptSource = 'https://plausible.io/js/script.js'
+  # Plausible Analytics
+  # plausibleDataDomain   = "example.com"
+  # plausibleScriptSource = "https://plausible.io/js/script.js"
 
   [params.author]
     name = "Jane Doe"
 
-  # Custom footer 
-  # If you want, you can easily override the default footer with your own content. 
-  #
   [params.footer]
-    trademark = 2023
-    rss = true
+    trademark = 2026
+    rss       = true
     copyright = true
-    author = true
+    author    = true
 
     topText = []
     bottomText = [
-      "Powered by <a href=\"http://gohugo.io\">Hugo</a>",
-      "Made with &#10084; by <a href=\"https://github.com/rhazdon\">Djordje Atlialp</a>"
+      "Powered by <a href=\"https://gohugo.io\">Hugo</a>",
+      "Theme: <a href=\"https://github.com/dsapab/hugo-theme-hello-friend-xt\">Hello Friend XT</a>"
     ]
 
-  # Colors for favicons
-  #
   [params.favicon.color]
-    mask = "#1b1c1d"
+    mask          = "#1b1c1d"
     msapplication = "#1b1c1d"
-    theme = "#1b1c1d"
+    theme         = "#1b1c1d"
 
   [params.logo]
     logoMark     = ">"
@@ -150,81 +117,31 @@ disableHugoGeneratorInject = false
     logoHomeLink = "/"
     # Set true to remove the logo cursor entirely.
     # logoCursorDisabled = false
-    # Set to a valid CSS color to change the cursor in the logo.
+    # Set to a valid CSS colour to change the cursor colour.
     # logoCursorColor    = "#67a2c9"
-    # Set to a valid CSS time value to change the animation duration, "0s" to disable.
+    # Set to a valid CSS time value to change the cursor animation duration.
     # logoCursorAnimate  = "2s"
-    # Append the current url pathname to logoText 
+    # Append the current url pathname to logoText.
     # logoCursorPathname = true
 
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # #  
-  # Addon: Startpage portrait 
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # Uncomment this if you want a portrait on your start page
-  #
+  # Startpage portrait
   # [params.portrait]
   #   path     = "/img/image.jpg"
   #   alt      = "Portrait"
   #   maxWidth = "50px"
 
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # #  
-  # Addon: Commento
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # Commento is more than just a comments widget you can embed — 
-  # it’s a return to the roots of the internet. 
-  # An internet without the tracking and invasions of privacy. 
-  # An internet that is simple and lightweight. 
-  # An internet that is focused on interesting discussions, not ads. 
-  # A better internet.
-  # Uncomment this to enable Commento.
-  #
-  # [params.commento]
-  #   url = ""
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # #  
-  # Addon: Utteranc.es
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # Utteranc.es is a lightweight comments widget built on GitHub issues.
-  # See https://utteranc.es/ for documentation
-  # Uncomment this to enable Utteranc.es.
-  #
+  # Utterances comments (https://utteranc.es/), a lightweight comments widget
+  # built on GitHub issues. The project has been dormant since August 2024,
+  # but the hosted service still works. Uncomment this to enable Utterances.
   # [params.utterances]
-  #   Your GitHub repository
-  #
-  #   repository = ""
-  #
-  #   label used for GitHub issues
-  #
-  #   label      = ""
-  # 
-  #   Blog Post <-> Issue mapping. This parameter is optional. Possible values are:
-  #      - pathname
-  #      - url
-  #      - title
-  #      - og:title
-  #      - issue number
-  #      - specific term
-  #
-  #   issueTerm  = ""
-  #
-  #   Theme used: possible values are:
-  #      - github-light
-  #      - github-dark
-  #      - preferred-color-scheme
-  #      - github-dark-orange
-  #      - icy-dark
-  #      - dark-blue
-  #      - photon-dark
-  #      - boxy-light
-  #      - gruvbox-dark
-  #
-  #   theme      = ""
-  # 
+  #   repository = ""          # Your GitHub repository
+  #   label      = ""          # Label used for GitHub issues
+  #   issueTerm  = ""          # Issue mapping: pathname, url, title, og:title,
+  #                            # issue number, or a specific term
+  #   theme      = ""          # github-light, github-dark, preferred-color-scheme,
+  #                            # github-dark-orange, icy-dark, dark-blue, photon-dark,
+  #                            # boxy-light, gruvbox-dark, or a custom theme URL
 
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # #  
-  # Addon: Social icons
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #
   [[params.social]]
     name = "twitter"
     url  = "https://twitter.com/"
@@ -250,13 +167,13 @@ disableHugoGeneratorInject = false
     weight    = 1
     copyright = '<a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>'
   [languages.en.params]
-    subtitle  = "Hello Friend NG Theme"
+    subtitle  = "Hello Friend XT Theme"
 
   [languages.fr]
     weight    = 2
     copyright = '<a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>'
   [languages.fr.params]
-    subtitle  = "Hello Friend NG Theme"
+    subtitle  = "Thème Hello Friend XT"
 
 [menu]
   [[menu.main]]
@@ -264,7 +181,7 @@ disableHugoGeneratorInject = false
     name        = "About"
     url         = "about/"
     hasChildren = true
-  
+
   [[menu.main]]
     identifier  = "me"
     name        = "About Me"

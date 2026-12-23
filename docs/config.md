@@ -1,6 +1,6 @@
 # Configuration
 
-The theme works with a minimal Hugo configuration. For all standard Hugo settings, see [Configure Hugo](https://gohugo.io/configuration/). For additional options (footer customisation, portrait, Commento, Utterances, Plausible, etc.), see [`exampleSite/config.toml`](../exampleSite/config.toml).
+The theme works with a minimal Hugo configuration. For all standard Hugo settings, see [Configure Hugo](https://gohugo.io/configuration/). For additional options (footer customisation, portrait, Utterances, Plausible, etc.), see [`exampleSite/config.toml`](../exampleSite/config.toml).
 
 ## Full example
 

@@ -1,9 +1,8 @@
 +++
 title = "Me"
-date = "2014-04-09"
-aliases = ["about-us","about-hugo","contact"]
-[ author ]
-  name = "Hugo Authors"
+date = "2026-12-22"
+[author]
+  name = "Hello Friend XT"
 +++
 
-This site is a sub site under "about". 
+This is a nested page under "About", used to demonstrate submenu navigation.
