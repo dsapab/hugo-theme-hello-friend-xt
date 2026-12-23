@@ -11,9 +11,13 @@ Hugo theme, plain CSS and vanilla JS. There is no Sass, Node or package manager:
 | `assets/css/flag-icons.css` | Separate bundle, loaded only on translated pages |
 | `assets/js/` | `main.js` (theme switching), `menu.js` (mobile menu), `prism.js` (vendored, do not edit) |
 | `layouts/` | Templates in the Hugo v0.146+ layout: `_partials`, `_shortcodes`, `_markup` |
+| `layouts/posts/single.html` | Post page: cover, audio, table of contents, sharing, comments. `layouts/single.html` is for plain pages |
 | `layouts/_partials/head.html` | Builds the CSS with `css.Build` |
 | `layouts/_partials/javascript.html` | Concatenates, minifies and fingerprints the JS |
 | `i18n/` | UI strings, one file per language |
+| `data/langFlags.yaml` | Maps each language to its flag in `static/flags/` |
+| `archetypes/` | Front matter for `hugo new` |
+| `images/` | Screenshots in the format the Hugo themes site expects |
 | `exampleSite/` | Demo and test site |
 | `.github/workflows/` | `ci.yml` checks `main` and `dev`, `pages.yml` publishes the demo from `dev` |
 | `docs/` | User documentation for config, content, editing, icons and testing |
@@ -35,7 +39,7 @@ make -C exampleSite check
 
 The theme toggle is on in the example site. Prefix the preview command with `HUGO_PARAMS_ENABLETHEMETOGGLE=false` to turn it off.
 
-CI runs the same check with the minimum and the latest Hugo, and pushes to `dev` publish the live demo (see `docs/testing.md`). When the minimum version changes, update `hugo.toml`, `.github/workflows/ci.yml`, `exampleSite/Makefile` and the docs that mention it.
+Your local check only covers the Hugo you have installed, so don't use template features newer than the minimum version. CI runs the same check with the minimum and the latest Hugo, and pushes to `dev` publish the live demo (see `docs/testing.md`). When the minimum version changes, update `hugo.toml`, `.github/workflows/ci.yml`, `exampleSite/Makefile` and the docs that mention it.
 
 There are no other automated tests, and do not add test scripts or tools. The build does not catch wrong menu URLs or missing images and audio. For visual changes, follow the browser checks in `docs/testing.md`.
 
@@ -74,10 +78,47 @@ Clicking the toggle saves the choice and reloads the page.
 
 Media queries cannot read `var()`. Write the values directly: `(max-width: 684px)` for phones, `(max-width: 900px)` for tablets. `--phoneWidth` and `--tabletWidth` in `variables.css` exist for JavaScript, so keep them in sync with the CSS.
 
+### JavaScript
+
+- **One shared scope.** The scripts are concatenated into one classic script, not modules. A top-level `const` name used in two files fails the build with "identifier has already been declared".
+- **`window.onload` is taken.** `menu.js` assigns it, so use `addEventListener` for anything new.
+
+### URLs
+
+The site may live in a subfolder or have a language prefix, so new templates must not print a path from the config or front matter as it is.
+
+- Menu links go through `relLangURL`.
+- Images and other files go through `absURL`, which drops the subfolder if the value starts with `/`. Write `img/x.png`, not `/img/x.png`, in examples and docs.
+
+### Menus and translations
+
+- Top-level menu items are sorted by `identifier`, not `weight`. Submenu items use `weight`.
+- Add a new UI string to `i18n/en.toml` first. Languages without it fall back to the site's default language. A key missing there too prints nothing, and the build still passes.
+- A new language needs an `i18n/` file and an entry in `data/langFlags.yaml`.
+
+### Sites depend on these names
+
+Sites override the theme's templates by path and set its `params`. Renaming or removing a template, a param, a CSS custom property or a class can break them without an error. Avoid it, or mark it **Breaking:** in the changelog and say how to migrate.
+
 ## Workflow
 
-- Work on `dev`, or on a branch from it. `main` is the default branch.
-- `upstream-sync` mirrors the original theme. Never commit to it. Cherry-pick from it into `dev`.
-- Update `CHANGELOG.md` for changes that affect users, and `README.md` or `docs/` when options change. Name each changelog heading with the UTC timestamp `## YYYY.MM.DD.HH.MM` (generated with `date -u +%Y.%m.%d.%H.%M`).
-- Keep `README.md` short. Detailed documentation goes in `docs/`, and the README only summarises it and links there.
+`dev` and `main` are the two permanent branches. `dev` holds the latest work and publishes the live demo. `main` is the default branch and holds what has been released.
+
+1. **For each change:** branch from `dev`, open a PR into `dev`, choose **Squash and merge**, then delete the branch. `dev` gets one commit per change.
+2. **For each release:** open a PR from `dev` into `main` and choose **Create a merge commit**. Never squash this one: the branches would drift apart, and the next release would list the old commits again.
+3. **Right after the release:** bring `dev` level with `main`. This never needs a force-push:
+
+   ```bash
+   git switch dev && git pull --ff-only && git merge --ff-only origin/main && git push
+   ```
+
+- `main` only accepts signed commits. GitHub signs squash merges, but sign anything you push straight to `dev`.
+- When a PR has several commits, its title becomes the squashed commit message. Start it with a prefix such as `feat:`, `fix:`, `docs:`, `ci:` or `exampleSite:`.
+- `upstream-sync` mirrors the original theme. Never commit to it. Cherry-pick from it into a branch from `dev`.
 - Do not commit generated output (`public/`, `resources/`).
+
+## Documentation
+
+- Update `CHANGELOG.md` for changes that affect users, and `README.md` or `docs/` when options change. Name each changelog heading with the UTC timestamp `## YYYY.MM.DD.HH.MM` (generated with `date -u +%Y.%m.%d.%H.%M`).
+- Keep one changelog heading per release. Until `dev` is merged into `main`, add to the top entry and update its timestamp.
+- Keep `README.md` short. Detailed documentation goes in `docs/`, and the README only summarises it and links there.
