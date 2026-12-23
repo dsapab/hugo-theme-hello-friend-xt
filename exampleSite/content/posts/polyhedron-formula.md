@@ -33,9 +33,9 @@ Try it on the drawings. Dashed lines are the edges at the back.
 
 ## Two papers and a gap
 
-Euler's first paper on the subject states the rule and admits he can't prove it. The second offers a proof that slices the solid into tetrahedra, and it assumes the solid is convex.
+Euler's first paper on the subject states the rule and admits he can't prove it. The second offers a proof that cuts off one corner at a time until only a tetrahedron is left. Jean-Paul Brasselet and Nguyễn Thị Bích Thủy call that proof incorrect and credit the first correct one to Adrien-Marie Legendre, in 1794.
 
-That assumption matters. A square picture frame has 16 corners, 32 edges and 16 faces, which gives 0. Simon Lhuilier noticed in 1813 that holes break the rule and worked out the correction for a solid with \(g\) of them.
+The rule also fails for some solids. A square picture frame has 16 corners, 32 edges and 16 faces, which gives 0. Simon Lhuilier noticed in the early 1810s that holes break the rule and worked out the correction for a solid with \(g\) of them.
 
 $$V - E + F = 2 - 2g$$
 
@@ -43,5 +43,6 @@ $$V - E + F = 2 - 2g$$
 
 - Leonhard Euler, [*Elementa doctrinae solidorum*](https://scholarlycommons.pacific.edu/euler-works/230/) (E230), written in 1750 and published in 1758.
 - Leonhard Euler, [*Demonstratio nonnullarum insignium proprietatum*](https://scholarlycommons.pacific.edu/euler-works/231/) (E231), written in 1751 and published in 1758.
-- MacTutor History of Mathematics, [*A history of topology*](https://mathshistory.st-andrews.ac.uk/HistTopics/Topology_in_mathematics/), for Goldbach and Lhuilier.
+- MacTutor History of Mathematics, [*A history of topology*](https://mathshistory.st-andrews.ac.uk/HistTopics/Topology_in_mathematics/), for Goldbach, Lhuilier and the first paper's missing proof.
+- Jean-Paul Brasselet and Nguyễn Thị Bích Thủy, [*An elementary proof of Euler's formula using Cauchy's method*](https://arxiv.org/abs/2003.07696), 2020, for the flaw and Legendre.
 - Wikipedia, [*Euler characteristic*](https://en.wikipedia.org/wiki/Euler_characteristic), for the table.

@@ -1,7 +1,7 @@
 +++
 title = "Euler scores a musical interval"
 date = "2024-11-21"
-description = "In 1739 Euler published a formula for how pleasant two notes sound together. Listen and see if you agree."
+description = "In 1739 Euler published a rule for how harmonious two notes sound together. Listen and see if you agree."
 tags = ["music", "number theory"]
 categories = ["curiosities"]
 series = ["Euler"]
@@ -10,7 +10,7 @@ audio = ["/audio/euler-intervals.m4a"]
   name = "Jane Doe"
 +++
 
-The player above has four pairs of notes over the same low note. They are an octave, a fifth, a fourth and a major third, in that order. Euler's *Tentamen novae theoriae musicae* of 1739 gives each one a score, and lower means easier on the ear.
+The player above has four pairs of notes over the same low note. They are an octave, a fifth, a fourth and a major third, in that order. Euler's *Tentamen novae theoriae musicae* of 1739 has a rule for scoring them, and a lower score means more harmonious.
 
 ## How the score works
 
@@ -27,14 +27,13 @@ A fourth has the ratio 3:4. The least common multiple is \(12 = 2^2 \cdot 3\), s
 | 3 | Fourth | 3:4 | 12 | 5 |
 | 4 | Major third | 4:5 | 20 | 7 |
 
-Large primes are expensive, which is why the major third with its 5 does worst of the four. Plenty of listeners would put it higher.
+Large primes are expensive, which is why the major third with its 5 does worst of the four.
 
-The same book contains an early *Tonnetz*, a grid that links notes by fifths and major thirds. It found few readers. Louis Gustave du Pasquier's verdict was that musicians found too much mathematics in it and mathematicians too much music.
+The book wasn't a popular success. Nicolas Fuss, in his 1783 eulogy of Euler, said it had too much geometry for musicians and too much music for geometers.
 
 ## Sources
 
 - Leonhard Euler, [*Tentamen novae theoriae musicae*](https://scholarlycommons.pacific.edu/euler-works/33/) (E33), St Petersburg, 1739.
-- Xenharmonic Wiki, [*Gradus suavitatis*](https://en.xen.wiki/w/Gradus_suavitatis), for the formula. The scores in the table are calculated from it.
-- MacTutor History of Mathematics, [*Leonhard Euler*](https://mathshistory.st-andrews.ac.uk/Biographies/Euler/), for du Pasquier.
-- Wikipedia, [*Tonnetz*](https://en.wikipedia.org/wiki/Tonnetz).
+- Frieder Stolzenburg, [*Harmony perception by periodicity detection*](https://arxiv.org/abs/1306.6458), for the formula. The scores in the table are calculated from it.
+- Nicolas Fuss, [*Eulogy of Leonhard Euler*](https://mathshistory.st-andrews.ac.uk/Extras/Euler_Fuss_Eulogy/), 1783, translated by John S. D. Glaus.
 - The recording was generated for this site with pure ratios above 264 Hz.

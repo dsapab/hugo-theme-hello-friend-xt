@@ -1,7 +1,7 @@
 +++
 title = "The seven bridges of Königsberg"
 date = "2026-11-15"
-description = "Seven bridges, one walk, and the paper that started graph theory without drawing a graph."
+description = "Seven bridges, one walk, and a paper often called the first on graph theory, with no graph in it."
 tags = ["graph theory", "topology"]
 categories = ["puzzles"]
 series = ["Euler"]
@@ -44,10 +44,9 @@ Four areas are odd and at most two are allowed. The walk is impossible whichever
 
 Euler's paper is often called the first work on graph theory, but the diagram above isn't in it. Hopkins and Wilson point out that graphs of this kind only appeared in the second half of the nineteenth century. Euler worked with letters for the areas and counted how often each letter had to appear in a route.
 
-He also left a gap. He stated that a walk does exist when no area, or exactly two, have an odd count, and Carl Hierholzer supplied the proof later.
+He also left a gap. He stated that a walk does exist when no area, or exactly two, have an odd count, but the proof had to wait for a paper by Carl Hierholzer, published in 1873 after his death.
 
 ## Sources
 
 - Leonhard Euler, [*Solutio problematis ad geometriam situs pertinentis*](https://scholarlycommons.pacific.edu/euler-works/53/) (E53), written in 1735 and published in 1741.
 - Brian Hopkins and Robin J. Wilson, [*The Truth about Königsberg*](https://bez.unibas.ch/fileadmin/user_upload/bez/Koenigsberg.pdf), The College Mathematics Journal 35 (2004), reprinted from page 5 of the PDF.
-- Wikipedia, [*Seven Bridges of Königsberg*](https://en.wikipedia.org/wiki/Seven_Bridges_of_K%C3%B6nigsberg), for Hierholzer's proof.

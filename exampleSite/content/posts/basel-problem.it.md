@@ -1,7 +1,7 @@
 +++
 title = "Il problema di Basilea"
 date = "2025-12-05"
-description = "Sommando i reciproci dei quadrati compare π. Eulero prese una scorciatoia che fu giustificata circa 100 anni dopo."
+description = "Sommando i reciproci dei quadrati compare π. Eulero prese una scorciatoia che dovette poi dimostrare."
 tags = ["serie infinite", "analisi"]
 categories = ["teoremi"]
 series = ["Eulero"]
@@ -10,7 +10,7 @@ toc = true
   name = "Jane Doe"
 +++
 
-Nel 1650 Pietro Mengoli, matematico di Bologna, chiese quale fosse la somma esatta dei reciproci dei numeri quadrati. Eulero la trovò nel 1735.[^1]
+Pietro Mengoli, matematico bolognese del Seicento, cercò di sommare i reciproci dei numeri quadrati e non ci riuscì. Eulero trovò il valore esatto nel 1735.[^1]
 
 $$\sum_{n=1}^{\infty} \frac{1}{n^2} = 1 + \frac{1}{4} + \frac{1}{9} + \frac{1}{16} + \cdots = \frac{\pi^2}{6}$$
 
@@ -49,13 +49,16 @@ Moltiplicando entrambi i membri per \(-\pi^2\), la somma risulta \(\pi^2/6\).
 
 ## Il passaggio mancante
 
-Un polinomio finito si può sempre scomporre sulle sue radici. Nessuno aveva dimostrato che valesse anche per uno infinito, e in generale non vale. Eulero confrontò il risultato con le somme parziali e lo annunciò comunque. Circa 100 anni dopo Karl Weierstrass dimostrò che il prodotto per il seno è valido.[^2]
+Un polinomio finito si può sempre scomporre sulle sue radici. Nessuno aveva dimostrato che valesse anche per uno infinito, e in generale non vale. La formula di Eulero coincideva con un'approssimazione che aveva già calcolato, 1,644934066842264364, e quindi la annunciò comunque.
+
+Daniel Bernoulli e Gabriel Cramer avevano dei dubbi. Il seno avrebbe potuto avere anche radici complesse, ed Eulero non le aveva escluse. Rispose con una dimostrazione del prodotto, pubblicata nel 1743, e la ripeté nell'*Introductio* del 1748.[^2]
 
 [^1]: Eulero scrisse l'articolo nel 1735, che fu pubblicato nel 1740.
-[^2]: Il caso rientra nel teorema di fattorizzazione di Weierstrass. Eulero stesso aveva trovato una dimostrazione accettata entro il 1741.
+[^2]: Alexander Aycock descrive l'obiezione e la dimostrazione nella sezione 1.9.4.1 dell'articolo indicato sotto.
 
 ## Fonti
 
-- Leonhard Euler, [*De summis serierum reciprocarum*](https://scholarlycommons.pacific.edu/euler-works/41/) (E41).
+- Leonhard Euler, [*De summis serierum reciprocarum*](https://scholarlycommons.pacific.edu/euler-works/41/) (E41), e la [traduzione inglese](https://arxiv.org/abs/math/0506415) di Jordan Bell.
+- Leonhard Euler, [*De summis serierum reciprocarum ex potestatibus numerorum naturalium ortarum dissertatio altera*](https://scholarlycommons.pacific.edu/euler-works/61/) (E61), pubblicato nel 1743.
 - MacTutor History of Mathematics, [*Pietro Mengoli*](https://mathshistory.st-andrews.ac.uk/Biographies/Mengoli/) e [*Leonhard Euler*](https://mathshistory.st-andrews.ac.uk/Biographies/Euler/) (in inglese).
-- Wikipedia, [*Basel problem*](https://en.wikipedia.org/wiki/Basel_problem), per lo schema del ragionamento e la sua giustificazione successiva (in inglese).
+- Alexander Aycock, [*Euler and the Gamma Function*](https://arxiv.org/abs/1908.01571), 2020, per le obiezioni e la dimostrazione di Eulero (in inglese).

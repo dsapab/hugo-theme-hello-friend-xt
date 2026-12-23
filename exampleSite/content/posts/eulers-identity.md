@@ -15,13 +15,13 @@ Euler published the general formula behind this in 1748, in *Introductio in anal
 
 $$e^{ix} = \cos x + i \sin x$$
 
-Set \(x = \pi\). Since \(\cos \pi = -1\) and \(\sin \pi = 0\), the right side is \(-1\), and moving it across gives the identity. It takes one line, yet Robin Wilson, who wrote a book about the equation, found no publication in which Euler wrote it down.
+Set \(x = \pi\). Since \(\cos \pi = -1\) and \(\sin \pi = 0\), the right side is \(-1\), and moving it across gives the identity. It takes one line, yet the historian Galina Sinkevich reports that Euler never wrote it down.
 
-The formula has an earlier relative too. Roger Cotes gave a geometrical argument in 1714 that, once a misplaced sign is corrected, amounts to \(ix = \ln(\cos x + i \sin x)\).
+The formula has an earlier relative too. Roger Cotes gave a geometrical argument in 1714 that amounts to \(ix = \ln(\cos x + i \sin x)\).
 
 Euler used the power series of the sine elsewhere, to solve the [Basel problem]({{< ref "basel-problem" >}}).
 
 ## Sources
 
 - Leonhard Euler, [*Introductio in analysin infinitorum*, volume 1](https://scholarlycommons.pacific.edu/euler-works/101/) (E101), Lausanne, 1748.
-- Wikipedia, [*Euler's identity*](https://en.wikipedia.org/wiki/Euler%27s_identity), which cites Wilson, and [*Euler's formula*](https://en.wikipedia.org/wiki/Euler%27s_formula), for Cotes.
+- Galina Sinkevich, [*New discoveries in the history of Euler's equation*](https://doi.org/10.2298/FIL2506927S), Filomat 39 (2025), for Cotes and for the identity's absence from Euler's works.

@@ -48,5 +48,6 @@ Ten times the work buys about one more correct digit, because the total error sh
 ## Sources
 
 - Leonhard Euler, [*Institutionum calculi integralis volumen primum*](https://scholarlycommons.pacific.edu/euler-works/342/) (E342), St Petersburg, 1768.
+- Ian Bruce's [English translation](https://www.17centurymaths.com/contents/euler/intcalvol1/part2ch7.pdf) of the chapter with the method, which starts at section 650.
 - Wikipedia, [*Euler method*](https://en.wikipedia.org/wiki/Euler_method), for the formula and error order.
 - SciPy documentation, [*solve_ivp*](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html).

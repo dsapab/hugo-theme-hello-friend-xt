@@ -1,7 +1,7 @@
 +++
 title = "The Basel problem"
 date = "2025-12-05"
-description = "Add up the reciprocals of the squares and π appears. Euler's argument took a shortcut that needed about 100 years to justify."
+description = "Add up the reciprocals of the squares and π appears. Euler's argument took a shortcut that he had to go back and prove."
 tags = ["infinite series", "analysis"]
 categories = ["theorems"]
 series = ["Euler"]
@@ -10,7 +10,7 @@ toc = true
   name = "Jane Doe"
 +++
 
-Pietro Mengoli, a mathematician from Bologna, asked in 1650 for the exact sum of the reciprocals of the square numbers. Euler found it in 1735.[^1]
+Pietro Mengoli, a seventeenth-century mathematician from Bologna, tried to sum the reciprocals of the square numbers and couldn't. Euler found the exact answer in 1735.[^1]
 
 $$\sum_{n=1}^{\infty} \frac{1}{n^2} = 1 + \frac{1}{4} + \frac{1}{9} + \frac{1}{16} + \cdots = \frac{\pi^2}{6}$$
 
@@ -49,13 +49,16 @@ Multiply both sides by \(-\pi^2\) and the sum is \(\pi^2/6\).
 
 ## The missing step
 
-A finite polynomial can always be factored over its roots. Nobody had shown that an infinite one can, and in general it can't. Euler checked his answer against partial sums and announced it anyway. Karl Weierstrass proved about 100 years later that the product for the sine is valid.[^2]
+A finite polynomial can always be factored over its roots. Nobody had shown that an infinite one can, and in general it can't. Euler's formula matched an approximation he had already worked out, 1.644934066842264364, so he announced it anyway.
+
+Daniel Bernoulli and Gabriel Cramer had doubts. The sine might have had complex roots as well, and Euler hadn't ruled them out. He answered with a proof of the product, published in 1743, and repeated it in his *Introductio* of 1748.[^2]
 
 [^1]: Euler wrote the paper in 1735 and it was published in 1740.
-[^2]: The Weierstrass factorisation theorem covers this case. Euler had found an accepted proof himself by 1741.
+[^2]: Alexander Aycock describes the objection and the proof in section 1.9.4.1 of the paper listed below.
 
 ## Sources
 
-- Leonhard Euler, [*De summis serierum reciprocarum*](https://scholarlycommons.pacific.edu/euler-works/41/) (E41).
+- Leonhard Euler, [*De summis serierum reciprocarum*](https://scholarlycommons.pacific.edu/euler-works/41/) (E41), and Jordan Bell's [English translation](https://arxiv.org/abs/math/0506415).
+- Leonhard Euler, [*De summis serierum reciprocarum ex potestatibus numerorum naturalium ortarum dissertatio altera*](https://scholarlycommons.pacific.edu/euler-works/61/) (E61), published in 1743.
 - MacTutor History of Mathematics, [*Pietro Mengoli*](https://mathshistory.st-andrews.ac.uk/Biographies/Mengoli/) and [*Leonhard Euler*](https://mathshistory.st-andrews.ac.uk/Biographies/Euler/).
-- Wikipedia, [*Basel problem*](https://en.wikipedia.org/wiki/Basel_problem), for the outline of the argument and its later justification.
+- Alexander Aycock, [*Euler and the Gamma Function*](https://arxiv.org/abs/1908.01571), 2020, for the objections and Euler's proof.

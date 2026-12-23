@@ -1,7 +1,7 @@
 +++
 title = "I sette ponti di Königsberg"
 date = "2026-11-15"
-description = "Sette ponti, una passeggiata e l'articolo che diede inizio alla teoria dei grafi senza disegnare un grafo."
+description = "Sette ponti, una passeggiata e un articolo spesso considerato il primo di teoria dei grafi, senza nemmeno un grafo."
 tags = ["teoria dei grafi", "topologia"]
 categories = ["rompicapi"]
 series = ["Eulero"]
@@ -44,10 +44,9 @@ Le zone dispari sono quattro e se ne possono avere al massimo due. La passeggiat
 
 L'articolo di Eulero è spesso considerato il primo lavoro di teoria dei grafi, ma il diagramma qui sopra non vi compare. Hopkins e Wilson fanno notare che grafi di questo tipo apparvero solo nella seconda metà dell'Ottocento. Eulero indicava le zone con delle lettere e contava quante volte ogni lettera doveva comparire in un percorso.
 
-Lasciò anche una lacuna. Affermò che il percorso esiste quando nessuna zona, o esattamente due, hanno un numero dispari di ponti, e la dimostrazione arrivò più tardi grazie a Carl Hierholzer.
+Lasciò anche una lacuna. Affermò che il percorso esiste quando nessuna zona, o esattamente due, hanno un numero dispari di ponti, ma la dimostrazione arrivò solo con un articolo di Carl Hierholzer, pubblicato postumo nel 1873.
 
 ## Fonti
 
 - Leonhard Euler, [*Solutio problematis ad geometriam situs pertinentis*](https://scholarlycommons.pacific.edu/euler-works/53/) (E53), scritto nel 1735 e pubblicato nel 1741.
 - Brian Hopkins e Robin J. Wilson, [*The Truth about Königsberg*](https://bez.unibas.ch/fileadmin/user_upload/bez/Koenigsberg.pdf), The College Mathematics Journal 35 (2004), riprodotto da pagina 5 del PDF (in inglese).
-- Wikipedia, [*Seven Bridges of Königsberg*](https://en.wikipedia.org/wiki/Seven_Bridges_of_K%C3%B6nigsberg), per la dimostrazione di Hierholzer (in inglese).
