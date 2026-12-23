@@ -1,5 +1,11 @@
 # Hello Friend XT
 
+[![CI on main](https://github.com/dsapab/hugo-theme-hello-friend-xt/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/dsapab/hugo-theme-hello-friend-xt/actions/workflows/ci.yml?query=branch%3Amain)
+[![CI on dev](https://github.com/dsapab/hugo-theme-hello-friend-xt/actions/workflows/ci.yml/badge.svg?branch=dev)](https://github.com/dsapab/hugo-theme-hello-friend-xt/actions/workflows/ci.yml?query=branch%3Adev)
+[![Live demo](https://github.com/dsapab/hugo-theme-hello-friend-xt/actions/workflows/pages.yml/badge.svg?branch=dev)](https://dsapab.github.io/hugo-theme-hello-friend-xt/)
+[![Minimum Hugo version](https://img.shields.io/badge/dynamic/toml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fdsapab%2Fhugo-theme-hello-friend-xt%2Fmain%2Fhugo.toml&query=%24.module.hugoVersion.min&label=Hugo&prefix=%E2%89%A5%20v)](#installation)
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE.md)
+
 ![A paint-splattered robot painting the GoHugo.io logo and the Hugo gopher on a canvas](docs/images/cover.jpeg)
 
 An extended version (XT) of the [hello-friend-ng](https://github.com/rhazdon/hugo-theme-hello-friend-ng) theme for Hugo. Big thanks to [Djordje Atlialp](https://github.com/rhazdon) and all the original contributors for their work on `hello-friend-ng`.
