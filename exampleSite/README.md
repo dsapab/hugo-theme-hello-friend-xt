@@ -1,6 +1,6 @@
 # Example site
 
-Demo site for previewing and testing changes to Hello Friend XT, [live here](https://dsapab.github.io/hugo-theme-hello-friend-xt/) from the `dev` branch. The posts are about Leonhard Euler, in English and partly in Italian. Requires Hugo v0.158.0 or later.
+Demo site for previewing and testing changes to Hello Friend XT, [live here](https://themedemo.pingpablo.com/) from the `dev` branch. The posts are about Leonhard Euler, in English and partly in Italian. Requires Hugo v0.158.0 or later.
 
 The [testing docs](../docs/testing.md) explain what is tested and which post covers each feature.
 

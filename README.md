@@ -1,16 +1,20 @@
 # Hello Friend XT
 
-[![CI on main](https://github.com/dsapab/hugo-theme-hello-friend-xt/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/dsapab/hugo-theme-hello-friend-xt/actions/workflows/ci.yml?query=branch%3Amain)
-[![CI on dev](https://github.com/dsapab/hugo-theme-hello-friend-xt/actions/workflows/ci.yml/badge.svg?branch=dev)](https://github.com/dsapab/hugo-theme-hello-friend-xt/actions/workflows/ci.yml?query=branch%3Adev)
-[![Live demo](https://github.com/dsapab/hugo-theme-hello-friend-xt/actions/workflows/pages.yml/badge.svg?branch=dev)](https://dsapab.github.io/hugo-theme-hello-friend-xt/)
-[![Minimum Hugo version](https://img.shields.io/badge/dynamic/toml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fdsapab%2Fhugo-theme-hello-friend-xt%2Fmain%2Fhugo.toml&query=%24.module.hugoVersion.min&label=Hugo&prefix=%E2%89%A5%20v)](#installation)
-[![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE.md)
+<p align="center">
+  <a href="https://github.com/dsapab/hugo-theme-hello-friend-xt/actions/workflows/ci.yml?query=branch%3Amain"><img alt="CI on main" src="https://img.shields.io/github/actions/workflow/status/dsapab/hugo-theme-hello-friend-xt/ci.yml?branch=main&amp;label=main&amp;logo=github"></a>
+  <a href="https://github.com/dsapab/hugo-theme-hello-friend-xt/actions/workflows/ci.yml?query=branch%3Adev"><img alt="CI on dev" src="https://img.shields.io/github/actions/workflow/status/dsapab/hugo-theme-hello-friend-xt/ci.yml?branch=dev&amp;label=dev&amp;logo=github"></a>
+  <a href="https://themedemo.pingpablo.com/"><img alt="Live demo" src="https://github.com/dsapab/hugo-theme-hello-friend-xt/actions/workflows/pages.yml/badge.svg?branch=dev"></a>
+  <a href="#installation"><img alt="Minimum Hugo version" src="https://img.shields.io/badge/dynamic/toml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fdsapab%2Fhugo-theme-hello-friend-xt%2Fmain%2Fhugo.toml&amp;query=%24.module.hugoVersion.min&amp;label=Hugo&amp;prefix=%E2%89%A5%20v"></a>
+  <a href="LICENSE.md"><img alt="Licence: MIT" src="https://img.shields.io/badge/licence-MIT-blue"></a>
+</p>
 
 ![A paint-splattered robot painting the GoHugo.io logo and the Hugo gopher on a canvas](docs/images/cover.jpeg)
 
 An extended version (XT) of the [hello-friend-ng](https://github.com/rhazdon/hugo-theme-hello-friend-ng) theme for Hugo. Big thanks to [Djordje Atlialp](https://github.com/rhazdon) and all the original contributors for their work on `hello-friend-ng`.
 
 Upstream is no longer actively maintained, so this repository was detached from the fork network and is now maintained independently here (with occasional cherry-picks if anything lands upstream). The repository has been updated to improve AI-assisted collaboration. Refer to [AGENTS.md](AGENTS.md) for repo structure, build commands, and CSS/theme-switching gotchas.
+
+<h2 align="center">Live demo: <a href="https://themedemo.pingpablo.com/">themedemo.pingpablo.com</a></h2>
 
 ## Table of Contents
 

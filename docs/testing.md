@@ -19,7 +19,7 @@ GitHub Actions runs the same `make` targets, so you can reproduce a failure loca
 | Workflow | Runs on | Does |
 |---|---|---|
 | [CI](../.github/workflows/ci.yml) | Pushes and pull requests to `main` and `dev` | `make check` with Hugo v0.158.0, the minimum supported version, and with the latest release |
-| [Demo](../.github/workflows/pages.yml) | Pushes to `dev` | `make check` with the latest Hugo, then publishes the [live demo](https://dsapab.github.io/hugo-theme-hello-friend-xt/) |
+| [Demo](../.github/workflows/pages.yml) | Pushes to `dev` | `make check` with the latest Hugo, then publishes the [live demo](https://themedemo.pingpablo.com/) |
 
 The live demo always shows `dev`, not `main`. If the check fails, the previous demo stays online.
 
