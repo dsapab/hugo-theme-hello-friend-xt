@@ -5,7 +5,7 @@ description = "In 1739 Euler published a rule for how harmonious two notes sound
 tags = ["music", "number theory"]
 categories = ["curiosities"]
 series = ["Euler"]
-audio = ["/audio/euler-intervals.m4a"]
+audio = ["audio/euler-intervals.m4a"]
 [author]
   name = "Jane Doe"
 +++

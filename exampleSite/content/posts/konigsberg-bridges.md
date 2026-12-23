@@ -5,9 +5,9 @@ description = "Seven bridges, one walk, and a paper often called the first on gr
 tags = ["graph theory", "topology"]
 categories = ["puzzles"]
 series = ["Euler"]
-cover = "/img/konigsberg-bridges.svg"
+cover = "img/konigsberg-bridges.svg"
 coverCaption = "Simplified map, not to scale. The letters follow [Hopkins and Wilson](https://bez.unibas.ch/fileadmin/user_upload/bez/Koenigsberg.pdf)."
-images = ["/img/konigsberg-bridges.png"]
+images = ["img/konigsberg-bridges.png"]
 [author]
   name = "Jane Doe"
 +++
