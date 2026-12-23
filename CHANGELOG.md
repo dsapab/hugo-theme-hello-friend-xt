@@ -9,6 +9,8 @@
 - Fix Mermaid diagrams, which used light colours in dark mode until the visitor clicked the theme toggle
 - Fix tables that made pages scroll sideways on phones. Wide tables now scroll on their own
 - Remove `images = [""]` from the example configuration. It set the social sharing image to the site's base URL
+- Rebuild `exampleSite/` around posts about Leonhard Euler, with sources. They now cover pagination, the `image` shortcode, covers, audio, tables of contents, `series` and equations. Italian replaces French as the second language
+- `make check` in `exampleSite/` also builds with `config.all-options.toml`, which turns on comments, analytics and the other options the demo leaves off
 
 ## 2026.12.23.02.39
 

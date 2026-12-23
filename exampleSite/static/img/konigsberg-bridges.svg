@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" role="img">
+<title>Simplified map of the seven bridges of Königsberg</title>
+<rect width="1000" height="560" fill="#8fb8d0"/>
+<g fill="#efe6d2">
+  <path d="M0 0H1000V130H0Z"/>
+  <path d="M0 430H1000V560H0Z"/>
+  <rect x="190" y="215" width="380" height="130" rx="90"/>
+  <path d="M1000 215H780Q690 215 690 280T780 345H1000Z"/>
+</g>
+<g fill="#b5482f">
+  <rect x="287" y="118" width="26" height="109"/><rect x="447" y="118" width="26" height="109"/><rect x="837" y="118" width="26" height="109"/>
+  <rect x="287" y="333" width="26" height="109"/><rect x="447" y="333" width="26" height="109"/><rect x="837" y="333" width="26" height="109"/>
+  <rect x="558" y="267" width="144" height="26"/>
+</g>
+<g fill="#23435c" text-anchor="middle" font-family="Georgia, serif">
+  <text x="150" y="55" font-size="30" font-weight="700">C</text><text x="150" y="81" font-size="17">north bank, 3 bridges</text>
+  <text x="150" y="485" font-size="30" font-weight="700">B</text><text x="150" y="511" font-size="17">south bank, 3 bridges</text>
+  <text x="380" y="275" font-size="30" font-weight="700">A</text><text x="380" y="301" font-size="17">island, 5 bridges</text>
+  <text x="860" y="275" font-size="30" font-weight="700">D</text><text x="860" y="301" font-size="17">east, 3 bridges</text>
+</g>
+</svg>
