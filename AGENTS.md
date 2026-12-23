@@ -72,5 +72,5 @@ Media queries cannot read `var()`. Write the values directly: `(max-width: 684px
 
 - Work on `dev`, or on a branch from it. `main` is the default branch.
 - `upstream-sync` mirrors the original theme. Never commit to it. Cherry-pick from it into `dev`.
-- Update `CHANGELOG.md` for changes that affect users, and `README.md` or `docs/` when options change.
+- Update `CHANGELOG.md` for changes that affect users, and `README.md` or `docs/` when options change. Name each changelog heading with the UTC timestamp `## YYYY.MM.DD.HH.MM` (generated with `date -u +%Y.%m.%d.%H.%M`).
 - Do not commit generated output (`public/`, `resources/`).

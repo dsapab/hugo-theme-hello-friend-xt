@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## 2026.12.22
+## 2026.12.23.02.39
 
 - Detach repository from the `hello-friend-ng` fork network, rename default branch from `master` to `main`, reset `dev`, and add an `upstream-sync` mirror branch
 - Remove Commento support (hosted service at commento.io offline since December 2025, see [Disfora](https://disfora.com/commento-alternative); code unmaintained since February 2021, see the last commit on [GitLab](https://gitlab.com/commento/commento) and the [GitHub mirror](https://github.com/adtac/commento)). The maintained successor is [Comentario](https://gitlab.com/comentario/comentario). Keep Utterances ([utterance/utterances](https://github.com/utterance/utterances)), dormant since August 2024 but still operational
