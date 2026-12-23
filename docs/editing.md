@@ -31,7 +31,7 @@ A themed rule therefore needs a default, both media queries, and both `[data-the
 
 ## Previewing changes locally
 
-Run from the repository root (the `--theme` flag is needed because `exampleSite/config.toml` still names `hello-friend-ng`):
+Run from the repository root (you can drop `--theme` if your checkout directory is named `hugo-theme-hello-friend-xt`):
 
 ```bash
 # Live reload preview
@@ -41,6 +41,6 @@ hugo server --source exampleSite --themesDir ../.. --theme "$(basename "$PWD")"
 hugo --source exampleSite --themesDir ../.. --theme "$(basename "$PWD")" --printPathWarnings --panicOnWarning
 ```
 
-Prefix either command with `HUGO_PARAMS_ENABLETHEMETOGGLE=true` to test with the theme toggle enabled.
+The example site has the theme toggle on. Prefix either command with `HUGO_PARAMS_ENABLETHEMETOGGLE=false` to test with it off.
 
 For site-specific tweaks, prefer overriding theme layouts or `assets/css/variables.css` in your own site repository. For full repo layout and contributor notes, see [AGENTS.md](../AGENTS.md).

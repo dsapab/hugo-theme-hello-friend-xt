@@ -21,7 +21,7 @@ New stylesheets must be imported in `main.css`. New scripts must be added to the
 
 ## Run and check
 
-Run from the repo root. `--theme` is required because the theme name in `exampleSite/config.toml` does not match the directory name.
+Run from the repo root. `--theme` makes the commands work whatever your checkout directory is called. You can drop it if the directory is named `hugo-theme-hello-friend-xt`, as in `exampleSite/config.toml`.
 
 ```bash
 # Preview with live reload
@@ -31,7 +31,7 @@ hugo server --source exampleSite --themesDir ../.. --theme "$(basename "$PWD")"
 hugo --source exampleSite --themesDir ../.. --theme "$(basename "$PWD")" --printPathWarnings --panicOnWarning
 ```
 
-The theme toggle is off in the example site. Prefix either command with `HUGO_PARAMS_ENABLETHEMETOGGLE=true` to turn it on.
+The theme toggle is on in the example site. Prefix either command with `HUGO_PARAMS_ENABLETHEMETOGGLE=false` to turn it off.
 
 There are no automated tests. For visual changes, check in a browser: light and dark, toggle on and off, and widths around 684px and 900px.
 
