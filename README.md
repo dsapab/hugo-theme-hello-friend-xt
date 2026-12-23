@@ -1,10 +1,20 @@
 # Hello Friend XT
 
+<p align="center">
+  <a href="https://github.com/dsapab/hugo-theme-hello-friend-xt/actions/workflows/ci.yml?query=branch%3Amain"><img alt="CI on main" src="https://img.shields.io/github/actions/workflow/status/dsapab/hugo-theme-hello-friend-xt/ci.yml?branch=main&amp;label=main&amp;logo=github"></a>
+  <a href="https://github.com/dsapab/hugo-theme-hello-friend-xt/actions/workflows/ci.yml?query=branch%3Adev"><img alt="CI on dev" src="https://img.shields.io/github/actions/workflow/status/dsapab/hugo-theme-hello-friend-xt/ci.yml?branch=dev&amp;label=dev&amp;logo=github"></a>
+  <a href="https://themedemo.pingpablo.com/"><img alt="Live demo" src="https://github.com/dsapab/hugo-theme-hello-friend-xt/actions/workflows/pages.yml/badge.svg?branch=dev"></a>
+  <a href="#installation"><img alt="Minimum Hugo version" src="https://img.shields.io/badge/dynamic/toml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fdsapab%2Fhugo-theme-hello-friend-xt%2Fmain%2Fhugo.toml&amp;query=%24.module.hugoVersion.min&amp;label=Hugo&amp;prefix=%E2%89%A5%20v"></a>
+  <a href="LICENSE.md"><img alt="Licence: MIT" src="https://img.shields.io/badge/licence-MIT-blue"></a>
+</p>
+
 ![A paint-splattered robot painting the GoHugo.io logo and the Hugo gopher on a canvas](docs/images/cover.jpeg)
 
 An extended version (XT) of the [hello-friend-ng](https://github.com/rhazdon/hugo-theme-hello-friend-ng) theme for Hugo. Big thanks to [Djordje Atlialp](https://github.com/rhazdon) and all the original contributors for their work on `hello-friend-ng`.
 
 Upstream is no longer actively maintained, so this repository was detached from the fork network and is now maintained independently here (with occasional cherry-picks if anything lands upstream). The repository has been updated to improve AI-assisted collaboration. Refer to [AGENTS.md](AGENTS.md) for repo structure, build commands, and CSS/theme-switching gotchas.
+
+<h2 align="center">Live demo: <a href="https://themedemo.pingpablo.com/">themedemo.pingpablo.com</a></h2>
 
 ## Table of Contents
 
@@ -16,6 +26,7 @@ Upstream is no longer actively maintained, so this repository was detached from 
 - [Quick configuration](#quick-configuration)
 - [Upgrading from SCSS](#upgrading-from-scss)
 - [Documentation](#documentation)
+- [Testing](#testing)
 - [Changelog](CHANGELOG.md)
 - [Licence](#licence)
 
@@ -26,6 +37,7 @@ Upstream is no longer actively maintained, so this repository was detached from 
 - Dark and light theming following OS `prefers-color-scheme`, with an optional manual toggle
 - [Inter font](https://rsms.me/inter/) by Rasmus Andersson, bundled and fingerprinted
 - Code highlighting via [PrismJS](https://prismjs.com) and Mermaid diagrams
+- LaTeX equations rendered as MathML at build time, with no JavaScript
 - Plain CSS bundled by Hugo's `css.Build` (no Sass, Node, or Hugo Extended required)
 - Responsive layout
 - Multi-language menu with flag icons loaded only on translated pages
@@ -128,10 +140,15 @@ Since commit `500ed9d` (Hugo v0.170+ support), the theme replaced its SCSS sourc
 Browse the documentation index in [docs/README.md](docs/README.md):
 
 - [Configuration](docs/config.md): full `config.toml` example and theme options
-- [Content features](docs/content-features.md): `image` shortcode, code highlighting, Mermaid diagrams, audio, cover images, and social icons
+- [Content features](docs/content-features.md): `image` shortcode, code highlighting, Mermaid diagrams, equations, audio, cover images, and social icons
 - [Editing the theme](docs/editing.md): CSS structure, `css.Build`, theme switching, and local preview commands
 - [Favicons](docs/favicons.md): optional favicon files for `static/`
 - [Social icons](docs/svgs.md): exact list of the 100 supported icon names
+- [Testing](docs/testing.md): what the example site tests, feature coverage, and browser checks
+
+## Testing
+
+The [example site](exampleSite/) is also the theme's test site. Run `make check` in `exampleSite/` to build it with warnings treated as errors. [docs/testing.md](docs/testing.md) covers what that catches, which post shows each feature and what to check in a browser.
 
 ## Licence
 

@@ -1,0 +1,11 @@
+{{- /* Renders LaTeX as MathML at build time. Only runs on sites that enable Goldmark's
+       passthrough extension. Invalid LaTeX fails the build. */}}
+{{- $block := eq .Type "block" }}
+{{- $opts := dict "output" "mathml" "displayMode" $block }}
+{{- with try (transform.ToMath .Inner $opts) }}
+  {{- with .Err }}
+    {{- errorf "Invalid LaTeX at %s: %s" $.Position . }}
+  {{- else }}
+    {{- if $block }}<div class="math-block">{{ .Value }}</div>{{ else }}{{ .Value }}{{ end }}
+  {{- end }}
+{{- end -}}

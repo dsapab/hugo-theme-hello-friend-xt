@@ -4,6 +4,7 @@
   - [image](#image)
 - [Code highlighting](#code-highlighting)
 - [Mermaid diagrams](#mermaid-diagrams)
+- [Equations](#equations)
 - [Audio support](#audio-support)
 - [Cover images](#cover-images)
 - [Social icons](#social-icons)
@@ -48,24 +49,56 @@ graph LR
 ```
 ````
 
+## Equations
+
+The theme turns LaTeX into MathML while Hugo builds the site, so pages need no maths JavaScript, stylesheet or CDN. Turn it on by enabling Goldmark's passthrough extension in your site config:
+
+```toml
+[markup.goldmark.extensions.passthrough]
+  enable = true
+  [markup.goldmark.extensions.passthrough.delimiters]
+    block  = [['\[', '\]'], ['$$', '$$']]
+    inline = [['\(', '\)']]
+```
+
+Then write equations in any page:
+
+```markdown
+Inline: \(e^{i\pi} + 1 = 0\)
+
+$$\sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}$$
+```
+
+Hugo supports the [KaTeX functions](https://katex.org/docs/supported.html), and invalid LaTeX fails the build. Browsers draw MathML themselves, so spacing and fonts vary slightly between them. Keep equations out of headings, because Hugo prints the raw LaTeX in the table of contents.
+
+If your site already renders passthrough maths in the browser with KaTeX or MathJax, remove those scripts. To keep them instead, add your own `layouts/_markup/render-passthrough.html`, which takes priority over the theme's:
+
+```go-html-template
+{{- if eq .Type "block" }}\[{{ .Inner }}\]{{ else }}\({{ .Inner }}\){{ end -}}
+```
+
 ## Audio support
 
-Add an `audio` field to a post's front matter to render an HTML5 audio player:
+Add an `audio` list to a post's front matter to render one HTML5 audio player per file:
 
 ```yaml
-audio: path/to/file.mp3
+audio: ["audio/file.mp3"]
 ```
+
+Use a list even for a single file. Hugo's Open Graph template also reads `audio`, and a plain string fails the build on sites that enable the `series` taxonomy.
+
+Leave out the leading slash. Hugo treats a path that starts with `/` as relative to the domain, so on a site in a subfolder, such as `https://example.com/blog/`, the file would not be found.
 
 ## Cover images
 
 Add a `cover` field (and optional `coverCaption`) to a post or page's front matter:
 
 ```yaml
-cover: "/path/to/img.jpg"
+cover: "path/to/img.jpg"
 coverCaption: "Image credit to [Author](https://example.com/)"
 ```
 
-`cover` is resolved through Hugo's `absURL`, and the image `alt` attribute uses the page title.
+`cover` is resolved through Hugo's `absURL`, and the image `alt` attribute uses the page title. Leave out the leading slash here too, and in `images`, for the same reason.
 
 ## Social icons
 

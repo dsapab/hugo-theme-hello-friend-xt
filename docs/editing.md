@@ -9,6 +9,14 @@ Styles live in `assets/css/` as plain CSS with native nesting. `assets/css/main.
 A few things to keep in mind:
 
 - Colours and sizes are CSS custom properties in `assets/css/variables.css`.
+- To change colours in your own site, load a stylesheet through `params.customCSS` that redefines them:
+
+  ```css
+  :root {
+    --dark-background: #1a1b1e;
+    --light-color: #222222;
+  }
+  ```
 - Media queries cannot read `var()`, so breakpoints are written directly in each `@media` rule (`max-width: 684px` for phones, `max-width: 900px` for tablets). Keep `--phoneWidth` and `--tabletWidth` in `variables.css` in sync, as `assets/js/menu.js` reads them via `getComputedStyle`.
 - Native nesting supports `&.class`, `&:hover`, `[data-theme=dark] &`, and nested `@media`, but not Sass-style name building (`&__inner`). Write full class names like `.header__inner`.
 - Nesting under a mixed selector list wraps it in `:is()`, which gives every item the highest specificity in the list. That is why `assets/css/buttons.css` writes out `button`, `.button`, and `a.button` separately.

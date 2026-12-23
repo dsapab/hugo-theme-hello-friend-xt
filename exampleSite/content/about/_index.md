@@ -6,14 +6,6 @@ aliases = ["about-us", "about-hugo", "contact"]
   name = "Hello Friend XT"
 +++
 
-This is the example site for [Hello Friend XT](https://github.com/dsapab/hugo-theme-hello-friend-xt), a Hugo theme based on `hello-friend-ng`.
+This is the example site for [Hello Friend XT](https://github.com/dsapab/hugo-theme-hello-friend-xt), a Hugo theme based on `hello-friend-ng`. Its posts are about the mathematician Leonhard Euler, and each one uses different theme features.
 
-It requires Hugo v0.158.0 or later (any edition) and uses plain CSS bundled with Hugo's built-in `css.Build`, with no Sass or Node dependencies.
-
-Features shown across this site include:
-
-- Light and dark mode (following OS preference or the manual toggle)
-- Multilingual posts with flag icons
-- Syntax highlighting via PrismJS and Mermaid diagrams
-- Responsive navigation with submenus
-- Tables, cover images, shortcodes, and pagination
+The [testing docs](https://github.com/dsapab/hugo-theme-hello-friend-xt/blob/dev/docs/testing.md) list which post covers which feature.

@@ -1,5 +1,21 @@
 # CHANGELOG
 
+## 2026.12.23.23.05
+
+- Add equations: LaTeX becomes MathML at build time, with no JavaScript or CDN. Sites opt in with Goldmark's passthrough extension (see [Content features](docs/content-features.md#equations)). **Sites that already enable passthrough for client-side KaTeX or MathJax now get MathML instead.** The docs show how to keep the old behaviour
+- Fix the audio player, which printed a broken `src` when `audio` was a list. A plain string still works on sites without the `series` taxonomy, but the docs now use a list because Hugo's Open Graph template needs one
+- Audio paths without a leading slash now work, so the player finds its files on sites hosted in a subfolder. Paths that start with `/` behave as before. The docs now recommend `cover`, `images` and `audio` paths without the leading slash
+- Fix submenu links, which were relative to the current page and ignored the language. They now go through `relLangURL`, like the top-level menu items
+- Fix the `author` meta tag for posts that define `author` as a table with a `name`
+- Fix Mermaid diagrams, which used light colours in dark mode until the visitor clicked the theme toggle
+- Fix tables that made pages scroll sideways on phones. Wide tables now scroll on their own
+- Remove `images = [""]` from the example configuration. It set the social sharing image to the site's base URL
+- Rebuild `exampleSite/` around posts about Leonhard Euler, with sources. They now cover pagination, the `image` shortcode, covers, audio, tables of contents, `series` and equations. Italian replaces French as the second language
+- `make check` in `exampleSite/` also builds with `config.all-options.toml`, which turns on comments, analytics and the other options the demo leaves off
+- Add CI on `main` and `dev`, with the minimum supported Hugo and the latest release, and publish the example site from `dev` as a [live demo](https://themedemo.pingpablo.com/)
+- Move the testing details from the README to [docs/testing.md](docs/testing.md), and add badges and a link to the live demo to the README
+- Point `CONTRIBUTING.md` at this repository instead of upstream, with pull requests against `dev`
+
 ## 2026.12.23.02.39
 
 - Detach repository from the `hello-friend-ng` fork network, rename default branch from `master` to `main`, reset `dev`, and add an `upstream-sync` mirror branch

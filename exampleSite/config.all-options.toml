@@ -1,0 +1,44 @@
+# Turns on the options that config.toml leaves off, so `make check` can build them.
+# Layered on top of config.toml. The IDs are fake: use this for builds, not for a live site.
+
+enableGitInfo = true
+
+[services.disqus]
+  shortname = "example"
+
+[services.googleAnalytics]
+  ID = "G-EXAMPLE"
+
+[params]
+  enableThemeToggle     = false
+  readOtherPosts        = "Read other posts"
+  gitUrl                = "https://github.com/dsapab/hugo-theme-hello-friend-xt/commit/"
+  backgroundImage       = "/img/konigsberg-bridges.svg"
+  images                = ["/img/konigsberg-bridges.png"]
+  customCSS             = ["https://example.com/custom.css"]
+  customJS              = ["https://example.com/custom.js"]
+  plausibleDataDomain   = "example.com"
+  plausibleScriptSource = "https://plausible.io/js/script.js"
+
+  [params.author]
+    email = "jane@example.com"
+
+  [params.footer]
+    topText = ["Extra footer text"]
+
+  [params.logo]
+    logoCursorDisabled = true
+    logoCursorColor    = "#67a2c9"
+    logoCursorAnimate  = "2s"
+    logoCursorPathname = true
+
+  [params.portrait]
+    path     = "/img/octahedron.svg"
+    alt      = "Octahedron"
+    maxWidth = "120px"
+
+  [params.utterances]
+    repository = "example/example"
+    label      = "comments"
+    issueTerm  = "pathname"
+    theme      = "preferred-color-scheme"

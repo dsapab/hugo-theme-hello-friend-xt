@@ -14,8 +14,9 @@ Hugo theme, plain CSS and vanilla JS. There is no Sass, Node or package manager:
 | `layouts/_partials/head.html` | Builds the CSS with `css.Build` |
 | `layouts/_partials/javascript.html` | Concatenates, minifies and fingerprints the JS |
 | `i18n/` | UI strings, one file per language |
-| `exampleSite/` | Site used to check changes |
-| `docs/` | User documentation for config, favicons and icons |
+| `exampleSite/` | Demo and test site |
+| `.github/workflows/` | `ci.yml` checks `main` and `dev`, `pages.yml` publishes the demo from `dev` |
+| `docs/` | User documentation for config, content, editing, icons and testing |
 
 New stylesheets must be imported in `main.css`. New scripts must be added to the `slice` in `javascript.html`.
 
@@ -27,13 +28,18 @@ Run from the repo root. `--theme` makes the commands work whatever your checkout
 # Preview with live reload
 hugo server --source exampleSite --themesDir ../.. --theme "$(basename "$PWD")"
 
-# Check: must exit 0. Warnings, including deprecations, fail the build
-hugo --source exampleSite --themesDir ../.. --theme "$(basename "$PWD")" --printPathWarnings --panicOnWarning
+# Check: must exit 0. Builds the demo, then the demo with every option on.
+# Warnings, including deprecations, fail the build
+make -C exampleSite check
 ```
 
-The theme toggle is on in the example site. Prefix either command with `HUGO_PARAMS_ENABLETHEMETOGGLE=false` to turn it off.
+The theme toggle is on in the example site. Prefix the preview command with `HUGO_PARAMS_ENABLETHEMETOGGLE=false` to turn it off.
 
-There are no automated tests. For visual changes, check in a browser: light and dark, toggle on and off, and widths around 684px and 900px.
+CI runs the same check with the minimum and the latest Hugo, and pushes to `dev` publish the live demo (see `docs/testing.md`). When the minimum version changes, update `hugo.toml`, `.github/workflows/ci.yml`, `exampleSite/Makefile` and the docs that mention it.
+
+There are no other automated tests, and do not add test scripts or tools. The build does not catch wrong menu URLs or missing images and audio. For visual changes, follow the browser checks in `docs/testing.md`.
+
+A new feature needs an example in an `exampleSite` post, or an entry in `exampleSite/config.all-options.toml` if the demo leaves it off. Add it to the coverage table in `docs/testing.md`. Posts about Euler must cite sources you have opened and checked.
 
 ## Gotchas
 
@@ -73,4 +79,5 @@ Media queries cannot read `var()`. Write the values directly: `(max-width: 684px
 - Work on `dev`, or on a branch from it. `main` is the default branch.
 - `upstream-sync` mirrors the original theme. Never commit to it. Cherry-pick from it into `dev`.
 - Update `CHANGELOG.md` for changes that affect users, and `README.md` or `docs/` when options change. Name each changelog heading with the UTC timestamp `## YYYY.MM.DD.HH.MM` (generated with `date -u +%Y.%m.%d.%H.%M`).
+- Keep `README.md` short. Detailed documentation goes in `docs/`, and the README only summarises it and links there.
 - Do not commit generated output (`public/`, `resources/`).
