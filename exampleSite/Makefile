@@ -5,18 +5,22 @@ ifndef HUGO
 $(error "hugo executable not found. Install Hugo v0.158.0+ first.")
 endif
 
-THEMES_DIR := ../..
+# Use the checkout's own directory name, whatever it is called
+THEME := $(notdir $(abspath ..))
+FLAGS := --themesDir ../.. --theme $(THEME)
+STRICT := --printPathWarnings --panicOnWarning
 
 .PHONY: serve build check clean
 
 serve:
-	$(HUGO) server --themesDir $(THEMES_DIR)
+	$(HUGO) server $(FLAGS)
 
 build:
-	$(HUGO) --themesDir $(THEMES_DIR) --minify
+	$(HUGO) $(FLAGS) --minify
 
 check:
-	$(HUGO) --themesDir $(THEMES_DIR) --printPathWarnings --panicOnWarning
+	$(HUGO) $(FLAGS) $(STRICT) --renderToMemory
+	$(HUGO) $(FLAGS) $(STRICT) --renderToMemory --config config.toml,config.all-options.toml
 
 clean:
 	rm -rf ./public ./resources

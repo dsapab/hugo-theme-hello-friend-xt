@@ -1,0 +1,12 @@
+/* Equations, rendered as MathML by layouts/_markup/render-passthrough.html */
+/* Browsers need a font with OpenType math data to stretch brackets and size sums */
+math {
+  font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", "Noto Sans Math", math;
+  letter-spacing: normal;
+}
+
+.math-block {
+  margin: 1.5em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}

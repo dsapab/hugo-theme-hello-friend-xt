@@ -27,8 +27,15 @@ disableHugoGeneratorInject = false
 
 [pagination]
   disableAliases = false
-  pagerSize = 20
+  pagerSize = 3 # Low on purpose, so the example site has several pages
   path = "page"
+
+# LaTeX equations, rendered as MathML at build time
+[markup.goldmark.extensions.passthrough]
+  enable = true
+  [markup.goldmark.extensions.passthrough.delimiters]
+    block  = [['\[', '\]'], ['$$', '$$']]
+    inline = [['\(', '\)']]
 
 [services]
   [services.rss]
@@ -56,7 +63,6 @@ disableHugoGeneratorInject = false
   # Metadata mostly used in document's head
   description = "A simple theme for Hugo homepages and blogs"
   keywords    = ""
-  images      = [""]
 
   # Home subtitle of the index page
   homeSubtitle = "Hello Friend XT"
@@ -95,7 +101,7 @@ disableHugoGeneratorInject = false
     name = "Jane Doe"
 
   [params.footer]
-    trademark = 2026
+    trademark = 2027
     rss       = true
     copyright = true
     author    = true
@@ -143,10 +149,6 @@ disableHugoGeneratorInject = false
   #                            # boxy-light, gruvbox-dark, or a custom theme URL
 
   [[params.social]]
-    name = "twitter"
-    url  = "https://twitter.com/"
-
-  [[params.social]]
     name = "email"
     url  = "mailto:nobody@example.com"
 
@@ -158,10 +160,6 @@ disableHugoGeneratorInject = false
     name = "linkedin"
     url  = "https://www.linkedin.com/"
 
-  [[params.social]]
-    name = "stackoverflow"
-    url  = "https://www.stackoverflow.com/"
-
 [languages]
   [languages.en]
     weight    = 1
@@ -169,11 +167,37 @@ disableHugoGeneratorInject = false
   [languages.en.params]
     subtitle  = "Hello Friend XT Theme"
 
-  [languages.fr]
+  [languages.it]
     weight    = 2
     copyright = '<a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>'
-  [languages.fr.params]
-    subtitle  = "Thème Hello Friend XT"
+  [languages.it.params]
+    subtitle  = "Tema Hello Friend XT"
+
+  # Menu labels for Italian. The [menu] section below covers English.
+  [[languages.it.menu.main]]
+    identifier  = "about"
+    name        = "Informazioni"
+    url         = "about/"
+    hasChildren = true
+
+  [[languages.it.menu.main]]
+    identifier = "this-site"
+    name       = "Questo sito"
+    url        = "about/"
+    parent     = "about"
+    weight     = 1
+
+  [[languages.it.menu.main]]
+    identifier = "euler"
+    name       = "Chi era Eulero?"
+    url        = "about/leonhard-euler/"
+    parent     = "about"
+    weight     = 2
+
+  [[languages.it.menu.main]]
+    identifier = "posts"
+    name       = "Articoli"
+    url        = "posts/"
 
 [menu]
   [[menu.main]]
@@ -183,10 +207,18 @@ disableHugoGeneratorInject = false
     hasChildren = true
 
   [[menu.main]]
-    identifier  = "me"
-    name        = "About Me"
-    url         = "about/me/"
+    identifier  = "this-site"
+    name        = "This site"
+    url         = "about/"
     parent      = "about"
+    weight      = 1
+
+  [[menu.main]]
+    identifier  = "euler"
+    name        = "Who was Euler?"
+    url         = "about/leonhard-euler/"
+    parent      = "about"
+    weight      = 2
 
   [[menu.main]]
     identifier = "posts"

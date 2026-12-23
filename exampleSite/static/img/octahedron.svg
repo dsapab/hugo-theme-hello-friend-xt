@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img">
+<title>Octahedron</title>
+<rect width="240" height="240" fill="#f4efe4"/>
+<g stroke="#23435c" stroke-width="3" stroke-linecap="round">
+  <line x1="206.3" y1="107.5" x2="83.5" y2="90.4" stroke-dasharray="5 6" opacity="0.6"/>
+  <line x1="120.0" y1="32.0" x2="83.5" y2="90.4" stroke-dasharray="5 6" opacity="0.6"/>
+  <line x1="120.0" y1="208.0" x2="83.5" y2="90.4" stroke-dasharray="5 6" opacity="0.6"/>
+  <line x1="33.7" y1="132.5" x2="83.5" y2="90.4" stroke-dasharray="5 6" opacity="0.6"/>
+  <line x1="120.0" y1="32.0" x2="156.5" y2="149.6"/>
+  <line x1="33.7" y1="132.5" x2="156.5" y2="149.6"/>
+  <line x1="33.7" y1="132.5" x2="120.0" y2="32.0"/>
+  <line x1="206.3" y1="107.5" x2="120.0" y2="32.0"/>
+  <line x1="206.3" y1="107.5" x2="156.5" y2="149.6"/>
+  <line x1="120.0" y1="208.0" x2="156.5" y2="149.6"/>
+  <line x1="206.3" y1="107.5" x2="120.0" y2="208.0"/>
+  <line x1="33.7" y1="132.5" x2="120.0" y2="208.0"/>
+</g>
+<g fill="#b5482f">
+  <circle cx="206.3" cy="107.5" r="5"/>
+  <circle cx="33.7" cy="132.5" r="5"/>
+  <circle cx="120.0" cy="32.0" r="5"/>
+  <circle cx="120.0" cy="208.0" r="5"/>
+  <circle cx="156.5" cy="149.6" r="5"/>
+  <circle cx="83.5" cy="90.4" r="5"/>
+</g>
+</svg>

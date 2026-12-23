@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img">
+<title>Tetrahedron</title>
+<rect width="240" height="240" fill="#f4efe4"/>
+<g stroke="#23435c" stroke-width="3" stroke-linecap="round">
+  <line x1="166.8" y1="208.0" x2="41.1" y2="75.1" stroke-dasharray="5 6" opacity="0.6"/>
+  <line x1="166.8" y1="208.0" x2="73.2" y2="153.9"/>
+  <line x1="198.9" y1="43.0" x2="166.8" y2="208.0"/>
+  <line x1="198.9" y1="43.0" x2="73.2" y2="153.9"/>
+  <line x1="41.1" y1="75.1" x2="73.2" y2="153.9"/>
+  <line x1="198.9" y1="43.0" x2="41.1" y2="75.1"/>
+</g>
+<g fill="#b5482f">
+  <circle cx="198.9" cy="43.0" r="5"/>
+  <circle cx="166.8" cy="208.0" r="5"/>
+  <circle cx="41.1" cy="75.1" r="5"/>
+  <circle cx="73.2" cy="153.9" r="5"/>
+</g>
+</svg>

@@ -41,7 +41,6 @@ theme   = "hello-friend-xt"
   # Metadata mostly used in document's head
   description = "My new homepage or blog"
   keywords    = "homepage, blog"
-  images      = [""]
 
 [taxonomies]
   category = "blog"

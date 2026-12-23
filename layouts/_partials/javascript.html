@@ -13,7 +13,10 @@
 {{ if .Page.Store.Get "hasMermaid" }}
 <script type="module">
     import mermaid from "https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.esm.min.mjs";
-    const settings = localStorage.getItem("theme") === "dark" ?
+    // main.js sets data-theme when the toggle is on. Without it, follow the OS.
+    const theme = document.documentElement.dataset.theme;
+    const isDark = theme ? theme === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const settings = isDark ?
         {
             startOnLoad: true,
             theme: "dark",
