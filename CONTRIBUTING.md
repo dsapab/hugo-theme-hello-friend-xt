@@ -1,4 +1,12 @@
-
 # How to contribute
 
-If you spot any bugs, please use [Issue Tracker](https://github.com/rhazdon/hugo-theme-hello-friend-ng/issues) or if you want to add a new feature directly please create a new [Pull Request](https://github.com/rhazdon/hugo-theme-hello-friend-ng/pulls).
+Found a bug or want to suggest a feature? Open an [issue](https://github.com/dsapab/hugo-theme-hello-friend-xt/issues).
+
+To send a change:
+
+1. Branch from `dev` and open the [pull request](https://github.com/dsapab/hugo-theme-hello-friend-xt/pulls) against `dev`. `main` only receives changes from `dev`.
+2. For a new feature, add an example to `exampleSite/`.
+3. Run `make check` in `exampleSite/`, and look at visual changes in a browser. [Testing](docs/testing.md) explains both.
+4. Add a line to [CHANGELOG.md](CHANGELOG.md) if the change affects people who use the theme.
+
+You only need Hugo and `make`. Please don't add Node, Sass or a package manager.
