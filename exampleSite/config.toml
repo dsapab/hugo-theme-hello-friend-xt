@@ -56,7 +56,6 @@ disableHugoGeneratorInject = false
   # Metadata mostly used in document's head
   description = "A simple theme for Hugo homepages and blogs"
   keywords    = ""
-  images      = [""]
 
   # Home subtitle of the index page
   homeSubtitle = "Hello Friend XT"

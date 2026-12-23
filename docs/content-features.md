@@ -50,11 +50,13 @@ graph LR
 
 ## Audio support
 
-Add an `audio` field to a post's front matter to render an HTML5 audio player:
+Add an `audio` list to a post's front matter to render one HTML5 audio player per file:
 
 ```yaml
-audio: path/to/file.mp3
+audio: ["/audio/file.mp3"]
 ```
+
+Use a list even for a single file. Hugo's Open Graph template also reads `audio`, and a plain string fails the build on sites that enable the `series` taxonomy.
 
 ## Cover images
 

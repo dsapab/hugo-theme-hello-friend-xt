@@ -48,12 +48,15 @@
           <hr />
         {{- end }}
 
-        {{ if .Params.Audio }}
+        {{- /* A list is the documented form: Hugo's Open Graph partial can't read a string. */}}
+        {{ with .Params.Audio }}
+          {{ range cond (reflect.IsSlice .) . (slice .) }}
           <div class="post-audio">
             <audio controls>
-              <source src="{{ .Params.Audio }}">
+              <source src="{{ . }}">
             </audio>
           </div>
+          {{ end }}
         {{ end }}
 
         <div class="post-content">

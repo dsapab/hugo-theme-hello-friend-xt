@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026.12.23.15.14
+
+- Fix the audio player, which printed a broken `src` when `audio` was a list. A plain string still works on sites without the `series` taxonomy, but the docs now use a list because Hugo's Open Graph template needs one
+- Fix submenu links, which were relative to the current page and ignored the language. They now go through `relLangURL`, like the top-level menu items
+- Fix the `author` meta tag for posts that define `author` as a table with a `name`
+- Fix Mermaid diagrams, which used light colours in dark mode until the visitor clicked the theme toggle
+- Fix tables that made pages scroll sideways on phones. Wide tables now scroll on their own
+- Remove `images = [""]` from the example configuration. It set the social sharing image to the site's base URL
+
 ## 2026.12.23.02.39
 
 - Detach repository from the `hello-friend-ng` fork network, rename default branch from `master` to `main`, reset `dev`, and add an `upstream-sync` mirror branch
