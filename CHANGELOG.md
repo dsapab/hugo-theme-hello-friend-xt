@@ -2,6 +2,7 @@
 
 ## 2026.12.23.15.14
 
+- Add equations: LaTeX becomes MathML at build time, with no JavaScript or CDN. Sites opt in with Goldmark's passthrough extension (see [Content features](docs/content-features.md#equations)). **Sites that already enable passthrough for client-side KaTeX or MathJax now get MathML instead.** The docs show how to keep the old behaviour
 - Fix the audio player, which printed a broken `src` when `audio` was a list. A plain string still works on sites without the `series` taxonomy, but the docs now use a list because Hugo's Open Graph template needs one
 - Fix submenu links, which were relative to the current page and ignored the language. They now go through `relLangURL`, like the top-level menu items
 - Fix the `author` meta tag for posts that define `author` as a table with a `name`
