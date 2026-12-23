@@ -2,7 +2,7 @@
 
 Demo site for previewing and testing changes to Hello Friend XT. The posts are about Leonhard Euler, in English and partly in Italian. Requires Hugo v0.158.0 or later.
 
-The [Testing section of the main README](../README.md#testing) explains what is tested and which post covers each feature.
+The [testing docs](../docs/testing.md) explain what is tested and which post covers each feature.
 
 ## Running locally
 
