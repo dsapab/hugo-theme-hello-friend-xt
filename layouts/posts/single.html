@@ -133,11 +133,6 @@
         {{ end }}
       {{ end }}
 
-      {{ if .Site.Params.Commento.Url }}
-        <script defer src={{ .Site.Params.Commento.Url }}></script>
-        <div id="commento"></div>
-      {{ end }}
-
       {{ if .Site.Params.Utterances.Repository }}
       <script src="https://utteranc.es/client.js"
               repo="{{ .Site.Params.Utterances.Repository }}"

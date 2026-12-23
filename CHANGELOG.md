@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## 2026.12.23.02.39
+
+- Detach repository from the `hello-friend-ng` fork network, rename default branch from `master` to `main`, reset `dev`, and add an `upstream-sync` mirror branch
+- **Breaking:** remove Commento support. Sites that set `params.commento.url`, including self-hosted ones, lose their comments when they update. To keep Commento, copy `layouts/posts/single.html` into your site and add the embed code back. The hosted service at commento.io has been offline since December 2025 (see [Disfora](https://disfora.com/commento-alternative)), and the code has been unmaintained since February 2021 (see the last commit on [GitLab](https://gitlab.com/commento/commento) and the [GitHub mirror](https://github.com/adtac/commento)). The maintained successor is [Comentario](https://gitlab.com/comentario/comentario). Keep Utterances ([utterance/utterances](https://github.com/utterance/utterances)), dormant since August 2024 but still operational
+- Add `AGENTS.md` with repo structure, build commands, and CSS/theme-switching gotchas for coding agents
+- Reorganise `README.md` into a lean getting-started guide with linkable installation subsections and an Upgrading from SCSS section
+- Add `docs/README.md` index, `docs/content-features.md`, and `docs/editing.md`
+- Replace the obsolete `docs/config.md` (`paginate` stub) with the full configuration example
+- Regenerate `docs/svgs.md` from `layouts/_partials/svg.html` with all 100 exact, case-sensitive icon names, and note in `docs/favicons.md` that every favicon file is optional
+- Refresh `exampleSite/`: fix `theme` name and remove dead pre-Goldmark settings in `config.toml`, enable theme toggle, fix `/about/` page collision (`about/_index.md`), replace the 2014 boilerplate posts with 2026 EN/FR demo posts, remove stale committed `resources/`, and add `exampleSite/Makefile` and `exampleSite/README.md`
+
 ## 2026.12.12.22.34
 
 - Support Hugo v0.170.0 and later, which removed LibSass and the extended edition. The theme now needs Hugo v0.158.0 or later, in any edition

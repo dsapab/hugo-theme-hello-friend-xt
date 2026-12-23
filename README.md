@@ -1,22 +1,21 @@
 # Hello Friend XT
 
-This is my extended version (XT), forked and inspired by the [hello-friend-ng](https://github.com/rhazdon/hugo-theme-hello-friend-ng) theme. Big kudos for the amazing work and contributions! I will keep my own fork as I may add new features and capabilities in the future, but I will try to keep this project in sync with the up-stream as much as possible.
+![A paint-splattered robot painting the GoHugo.io logo and the Hugo gopher on a canvas](docs/images/cover.jpeg)
 
+An extended version (XT) of the [hello-friend-ng](https://github.com/rhazdon/hugo-theme-hello-friend-ng) theme for Hugo. Big thanks to [Djordje Atlialp](https://github.com/rhazdon) and all the original contributors for their work on `hello-friend-ng`.
+
+Upstream is no longer actively maintained, so this repository was detached from the fork network and is now maintained independently here (with occasional cherry-picks if anything lands upstream). The repository has been updated to improve AI-assisted collaboration. Refer to [AGENTS.md](AGENTS.md) for repo structure, build commands, and CSS/theme-switching gotchas.
 
 ## Table of Contents
 
 - [Features](#features)
-- [How to start](#how-to-start)
-- [A few extra details](#a-few-extra-details)
-  - [Built in shortcodes](#built-in-shortcodes)
-    - [image](#image)
-  - [Code highlighting](#code-highlighting)
-  - [Favicon](#favicon)
-  - [Audio Support](#audio-support)
-  - [Social Icons](#social-icons)
-  - [How to add a cover image to your posts](#how-to-add-a-cover-image-to-your-posts)
-- [Known issues](#known-issues)
-- [How to edit the theme](#how-to-edit-the-theme)
+- [Installation](#installation)
+  - [Install as a Hugo Module](#install-as-a-hugo-module)
+  - [Install locally](#install-locally)
+  - [Install as a git submodule](#install-as-a-git-submodule)
+- [Quick configuration](#quick-configuration)
+- [Upgrading from SCSS](#upgrading-from-scss)
+- [Documentation](#documentation)
 - [Changelog](CHANGELOG.md)
 - [Licence](#licence)
 
@@ -24,256 +23,116 @@ This is my extended version (XT), forked and inspired by the [hello-friend-ng](h
 
 ## Features
 
-- Theming: **dark/light mode**, depending on your system preferences or the users choice
-- Great reading experience thanks to [**Inter font**](https://rsms.me/inter/), made by [Rasmus Andersson](https://rsms.me/about/)
-- Nice code highlighting thanks to [**PrismJS**](https://prismjs.com)
-- An easy way to modify the theme with Hugo tooling
-- Fully responsive
-- Support for audio in posts (thanks to [@talbotp](https://github.com/talbotp))
-- Builtin (enable/disable) multi-language menu
-- Support for social icons
-- Support for sharing buttons
-- Support for [Commento](https://commento.io)
-- Support for [Plausible](https://plausible.io) (thanks to [@Joffcom](https://github.com/Joffcom))
-- Support for [utterances](https://utteranc.es/) comment system
+- Dark and light theming following OS `prefers-color-scheme`, with an optional manual toggle
+- [Inter font](https://rsms.me/inter/) by Rasmus Andersson, bundled and fingerprinted
+- Code highlighting via [PrismJS](https://prismjs.com) and Mermaid diagrams
+- Plain CSS bundled by Hugo's `css.Build` (no Sass, Node, or Hugo Extended required)
+- Responsive layout
+- Multi-language menu with flag icons loaded only on translated pages
+- Audio support in posts (thanks to [@talbotp](https://github.com/talbotp))
+- Social icons (100 built-in) and sharing buttons
+- Comments via [Utterances](https://utteranc.es/) and Disqus
+- Analytics via [Plausible](https://plausible.io) (thanks to [@Joffcom](https://github.com/Joffcom)) and Google Analytics
 
-## How to start
+## Installation
 
-⚠️ **The theme needs at least Hugo v0.158.0.** Any edition works: the styles are plain CSS bundled by Hugo's own [`css.Build`](https://gohugo.io/functions/css/build/), so you don't need Hugo Extended, Dart Sass or Node.
+> Requires Hugo v0.158.0 or later. Any edition works. Styles are plain CSS bundled by Hugo's [`css.Build`](https://gohugo.io/functions/css/build/), so you do not need Hugo Extended, Dart Sass, or Node.
 
-Therea are basically three main ways of installing and using themes in Hugo, being the [hugo modules](https://gohugo.io/hugo-modules/use-modules/) the most recommended approach. You can also choose **one of the 3 possibilities** to install the theme:
+Choose one of the three installation methods:
 
-1. as Hugo Module (**recommended**)
-2. as a standalone local directory
-3. as a git submodule
+1. [Install as a Hugo Module](#install-as-a-hugo-module) (recommended)
+2. [Install locally](#install-locally)
+3. [Install as a git submodule](#install-as-a-git-submodule)
 
-### Install theme as Hugo Module
+### Install as a Hugo Module
 
-This is the most recommended way as uses Go engine for handling dependencies, which is very well integrated with GitHub. It is the most efficient and clean method for including a remote theme. If you don't intend to apply radical changes to the theme, use this approach.
+This is the recommended approach. It uses Go modules for dependency management and keeps the theme decoupled from your site.
 
 ```bash
-# If this is the first time you're using Hugo Modules
-# in your project. You have to initiate your own module before
-# you fetch the theme module.
-# '[your-website-git-url]' is just a placeholder for your module name.
-#
-hugo mod init [your-website-git-url]
+# If this is your first time using Hugo Modules in your site:
+hugo mod init github.com/your-user/your-site
+
+# Fetch the theme module
+hugo mod get github.com/dsapab/hugo-theme-hello-friend-xt
 ```
 
-Then you need to install the module:
-```bash
-hugo mod get https://github.com/dsapab/hugo-theme-hello-friend-xt
-```
-
-and in finally in your config file add:
+Add the module import to your site's `config.toml` or `hugo.toml`:
 
 ```toml
 [module]
-  # this is needed when you fetch the theme as a submodule to your repo.
-  # replacements = "github.com/dsapab/hugo-theme-hello-friend-xt -> themes/hello-friend"
-[[module.imports]]
-  path = 'github.com/dsapab/hugo-theme-hello-friend-xt'
+  [[module.imports]]
+    path = "github.com/dsapab/hugo-theme-hello-friend-xt"
 ```
 
-If at any stage you update the theme repository, you will need to update local modules to pull the changes. You can do this as follows:
+To update the theme later:
 
 ```bash
 hugo mod get -u
 ```
 
-Keep in mind that the theme by default won't show up in the `themes` directory. This means that you are using the theme as it was on the repository at the moment you fetched it. Your local `go.sum` file keeps all the references, so you can commit it to your repository. Read more about Hugo Modules in the [official documentation](https://gohugo.io/hugo-modules/).
+> If Hugo reports `module "hello-friend" not found`, remove `theme = "..."` from your site config when using Hugo Modules.
 
-⚠️ If you encounter any issues with:
-
-```bash
-Error: module "hello-friend" not found; either add it as a Hugo Module or store it in "[...your custom path]/themes".: module does not exist
-```
-then please try to remove `theme = "hello-friend"` from your config file.
-
-### Install theme locally
+### Install locally
 
 ```bash
-git clone https://github.com/pablods90/hugo-theme-hello-friend-xt.git themes/hello-friend
+git clone https://github.com/dsapab/hugo-theme-hello-friend-xt.git themes/hello-friend-xt
 ```
 
-This will clone the repository directly to the `themes/hello-friend` directory. This is good for local development as well as integrating the theme itself as part of your website.
+Useful for local development or integrating the theme directly into your site repository.
 
-
-### Install theme as a submodule
+### Install as a git submodule
 
 ```bash
-git submodule add -f https://github.com/pablods90/hugo-theme-hello-friend-xt.git themes/hello-friend
+git submodule add -f https://github.com/dsapab/hugo-theme-hello-friend-xt.git themes/hello-friend-xt
 ```
 
-This will install the repository as a sub-module in the `themes/hello-friend` directory. I do not encourage this approach, as dealing with git sub-modules is not optimal and requires extra steps and two nested repositories. If you intend to keep the theme decoupled, my advice would be to use Hugo Modules (step 1).
+Submodules require extra steps to keep in sync. Prefer [Hugo Modules](#install-as-a-hugo-module) if you want the theme decoupled.
 
+## Quick configuration
 
-## How to configure
-
-The theme doesn't require any advanced configuration. Just copy the following config file.
-To see all possible configurations, [check the docs](docs/config.md).
-Note: There are more options to configure. Take a look into the `config.toml` in `exampleSite`.
-
-``` toml
-baseurl      = "localhost"
-title        = "My Blog"
-locale = "en-us"
-theme        = "hello-friend-ng"
-pagination.pagerSize     = 10
-
-[params]
-  dateform        = "Jan 2, 2006"
-  dateformShort   = "Jan 2"
-  dateformNum     = "2006-01-02"
-  dateformNumTime = "2006-01-02 15:04"
-
-  # Subtitle for home
-  homeSubtitle = "A simple and beautiful blog"
-
-  # Set disableReadOtherPosts to true in order to hide the links to other posts.
-  disableReadOtherPosts = false
-
-  # Enable sharing buttons, if you like
-  enableSharingButtons = true
-  
-  # Show a global language switcher in the navigation bar
-  enableGlobalLanguageMenu = true
-
-  # Metadata mostly used in document's head
-  description = "My new homepage or blog"
-  keywords = "homepage, blog"
-  images = [""]
-
-[taxonomies]
-    category = "blog"
-    tag      = "tags"
-    series   = "series"
-
-[languages]
-  [languages.en]
-    title = "Hello Friend NG"
-    keywords = ""
-    copyright = '<a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>'
-    readOtherPosts = "Read other posts"
-
-  [languages.en.params]
-    subtitle  = "A simple theme for Hugo"
-
-    [languages.en.params.logo]
-      logoText = "hello friend ng"
-      logoHomeLink = "/"
-    # or
-    #
-    # path = "/img/your-example-logo.svg"
-    # alt = "Your example logo alt text"
-
-  # And you can even create generic menu
-  [[menu.main]]
-    identifier = "blog"
-    name       = "Blog"
-    url        = "/posts"
-
-  # and submenus
-  [[menu.main]]
-    identifier  = "parent"
-    name        = "Parent"
-    url         = "/parent"
-    hasChildren = true
-
-  [[menu.main]]
-    identifier  = "child"
-    name        = "Child"
-    url         = "/parent/child"
-    parent      = "parent"
-```
-
-## A few extra details
-
-### Built-in shortcodes
-
-Of course you are able to use all default shortcodes from hugo (https://gohugo.io/content-management/shortcodes/).
-
-#### image
-
-Properties:
-
-  - `src` (required)
-  - `alt` (optional)
-  - `position` (optional, default: `left`, options: [`left`, `center`, `right`])
-  - `style`
-
-Example:
-
-``` golang
-{{< image src="/img/hello.png" alt="Hello Friend" position="center" style="border-radius: 8px;" >}}
-```
-
-### Code highlighting
-
-By default the theme is using PrismJS to color your code syntax. All you need to do is to wrap you code like this:
-
-<pre>
-``` html
-  // your code here
-```
-</pre>
-
-### Favicon
-
-Check the [docs](docs/favicons.md).
-
-### Audio Support
-
-You wrote an article and recorded it? Or do you have a special music that you would like to put on a certain article? Then you can do this now without further ado.
-
-In your article add to your front matters part:
-
-```yaml
-audio: path/to/file.mp3
-```
-
-### Social Icons
-
-A large variety of social icons are available and can be configured like this:
+Minimal `hugo.toml` or `config.toml` snippet:
 
 ```toml
-[[params.social]]
-  name = "<site>"
-  url = "<profile_URL>"
+baseURL = "https://example.com/"
+title   = "My Blog"
+locale  = "en-us"
+# Omit `theme` when installing as a Hugo Module
+theme   = "hello-friend-xt"
+
+[pagination]
+  pagerSize = 10
+
+[params]
+  homeSubtitle = "A simple and beautiful blog"
 ```
 
-Take a look into this [list](docs/svgs.md) of available icon options. 
+See [docs/config.md](docs/config.md) for the full configuration example, or [`exampleSite/config.toml`](exampleSite/config.toml) for every available option.
 
-If you need another one, just open an issue or create a pull request with your wished icon. :)
+## Upgrading from SCSS
 
-### How to add a cover image to your posts
+Since commit `500ed9d` (Hugo v0.170+ support), the theme replaced its SCSS sources with plain CSS in `assets/css/` bundled by Hugo's `css.Build`.
 
-Adding a cover image to your post is simple and there are two options when you edit your `index.md` file in `content/posts/blog-entry-xy/index.md`:
+- Style overrides under `assets/scss/` (such as `assets/scss/_variables.scss`) silently stop taking effect. Override `assets/css/variables.css` instead, or override the CSS custom properties in `:root` via `params.customCSS`:
 
-* Use `cover = "/path/to/absolute/img.jpg"` to link an absolute image
-  * Resulting in `https://www.yourpage.com/path/to/absolute/img.jpg`
-* Use `cover = "img.jpg"` and `useRelativeCover = true` to link the image relative to the blog post folder
-  * Resulting in `https://www.yourpage.com/posts/blog-entry-xy/img.jpg`
-* Use `coverAlt = "description of image"` to add custom alt text to the cover image (defaults to post or page title as alt text)
-* Use `coverCaption = "Image Credit to [Barry Bluejeans](https://unsplash.com/)"` to add a caption for the cover image.
+  ```css
+  :root {
+    --dark-background: #1a1b1e;
+    --light-color: #111;
+  }
+  ```
 
-## Known issues
+- Layouts moved to Hugo's v0.146+ directory structure. If your site used `layouts/partials/extra-head.html`, move it to `layouts/_partials/extra-head.html`.
 
-Nothing here at the moment! 🚀
+## Documentation
 
+Browse the documentation index in [docs/README.md](docs/README.md):
 
-## How to edit the theme
-
-Just edit it. You don't need any node stuff!
-
-The styles live in `assets/css/` as plain CSS with native nesting. `main.css` imports the rest in cascade order, and `css.Build` bundles, minifies and fingerprints them at build time, flattening the nesting for older browsers. A few things to keep in mind if you are used to Sass:
-
-* Colors and sizes are CSS custom properties in `variables.css`. Breakpoints are written out in each `@media` query (`max-width: 684px` for phones, `900px` for tablets), since media queries can't read `var()`.
-* Nesting works like Sass for `&.class`, `&:hover`, `[data-theme=dark] &` and nested `@media`, but not for building class names (`&__inner`). Write the full selector instead.
-* A nested rule under a selector list is wrapped in `:is()`, which takes the highest specificity in the list. That's why the button rules write out `button`, `.button` and `a.button` separately.
-* Fonts in `assets/fonts/` are published with fingerprinted names. The flag icons are a separate stylesheet, only loaded on translated pages. Single branches can be created for serving different websites, in case you need to re-use this theme with small changes. Nevertheless, I encourage you to use the local directories in your site for overriding the theme default layouts.
-
+- [Configuration](docs/config.md): full `config.toml` example and theme options
+- [Content features](docs/content-features.md): `image` shortcode, code highlighting, Mermaid diagrams, audio, cover images, and social icons
+- [Editing the theme](docs/editing.md): CSS structure, `css.Build`, theme switching, and local preview commands
+- [Favicons](docs/favicons.md): optional favicon files for `static/`
+- [Social icons](docs/svgs.md): exact list of the 100 supported icon names
 
 ## Licence
 
-The theme is released under the [MIT License](./LICENSE.md). Check the [original theme license](https://github.com/rhazdon/hugo-theme-hello-friend-ng/blob/master/LICENSE.md) for additional licensing information.
+The theme is released under the [MIT License](LICENSE.md). Check the [original theme licence](https://github.com/rhazdon/hugo-theme-hello-friend-ng/blob/master/LICENSE.md) for additional licensing information.
