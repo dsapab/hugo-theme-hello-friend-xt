@@ -10,7 +10,7 @@
 
 ![A paint-splattered robot painting the GoHugo.io logo and the Hugo gopher on a canvas](docs/images/cover.jpeg)
 
-An extended version (XT) of the [hello-friend-ng](https://github.com/rhazdon/hugo-theme-hello-friend-ng) theme for Hugo. Big thanks to [Djordje Atlialp](https://github.com/rhazdon) and all the original contributors for their work on `hello-friend-ng`.
+An extended version (XT) of the [hello-friend-ng](https://github.com/rhazdon/hugo-theme-hello-friend-ng) theme for Hugo. Big thanks to [Djordje Atlialp](https://github.com/rhazdon) and all the original contributors for their work on [hugo-theme-hello-friend](https://github.com/panr/hugo-theme-hello-friend).
 
 Upstream is no longer actively maintained, so this repository was detached from the fork network and is now maintained independently here (with occasional cherry-picks if anything lands upstream). The repository has been updated to improve AI-assisted collaboration. Refer to [AGENTS.md](AGENTS.md) for repo structure, build commands, and CSS/theme-switching gotchas.
 
@@ -29,8 +29,6 @@ Upstream is no longer actively maintained, so this repository was detached from 
 - [Testing](#testing)
 - [Changelog](CHANGELOG.md)
 - [Licence](#licence)
-
----
 
 ## Features
 
