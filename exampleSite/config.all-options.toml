@@ -11,6 +11,7 @@ enableGitInfo = true
 
 [params]
   enableThemeToggle     = false
+  stickyHeader          = true
   readOtherPosts        = "Read other posts"
   gitUrl                = "https://github.com/dsapab/hugo-theme-hello-friend-xt/commit/"
   backgroundImage       = "/img/konigsberg-bridges.svg"

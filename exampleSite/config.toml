@@ -79,6 +79,9 @@ disableHugoGeneratorInject = false
   # Enable manual light/dark theme toggle (off by default; follows OS prefers-color-scheme)
   enableThemeToggle = true
 
+  # Keep the header visible while scrolling (off by default)
+  # stickyHeader = true
+
   # Sharing buttons. Generate button HTML at https://sharingbuttons.io
   # and override layouts/_partials/sharing-buttons.html in your site.
   enableSharingButtons = true
