@@ -5,7 +5,7 @@
 
 /* Must be loaded before everything else */
 @import "normalize.css";
-@import "prism.css";
+@import "chroma.css";
 
 /* Main stuff */
 @import "variables.css";

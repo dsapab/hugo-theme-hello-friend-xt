@@ -8,8 +8,9 @@ Hugo theme, plain CSS and vanilla JS. There is no Sass, Node or package manager:
 |---|---|
 | `assets/css/` | Styles. `main.css` is the entry point, and its import order is the cascade order |
 | `assets/css/variables.css` | Colours and sizes as custom properties |
+| `assets/css/chroma.css` | Code block styles and syntax colours, for the classes Chroma prints |
 | `assets/css/flag-icons.css` | Separate bundle, loaded only on translated pages |
-| `assets/js/` | `main.js` (theme switching), `menu.js` (mobile menu), `prism.js` (vendored, do not edit) |
+| `assets/js/` | `main.js` (theme switching), `menu.js` (mobile menu) |
 | `layouts/` | Templates in the Hugo v0.146+ layout: `_partials`, `_shortcodes`, `_markup` |
 | `layouts/posts/single.html` | Post page: cover, audio, table of contents, sharing, comments. `layouts/single.html` is for plain pages |
 | `layouts/_partials/head.html` | Builds the CSS with `css.Build` |
@@ -73,6 +74,10 @@ Clicking the toggle saves the choice and reloads the page.
 
 - **Selector lists raise specificity.** Nesting under `button, .button, a.button` wraps the list in `:is()`, which gives every item the specificity of `a.button`. When the items differ in specificity, write the selectors out in full, as `buttons.css` does.
 - **No Sass-style name building.** `&__inner` does not work. Write `.header__inner`.
+
+### Code highlighting
+
+Hugo ignores a theme's `markup` settings unless the site opts in, so `noClasses = false` in the theme's `hugo.toml` does nothing. `_markup/render-codeblock.html` and `_shortcodes/highlight.html` pass the option instead. Keep both, or code blocks go back to inline colours that ignore the theme.
 
 ### Breakpoints
 

@@ -17,9 +17,9 @@ Here \(h\) is the step size and \(f\) gives the slope. Euler described the metho
 
 ## The code
 
-This solves \(y' = y\) with \(y(0) = 1\). The exact answer at \(t = 1\) is \(e\), so the error is easy to measure.
+This solves \(y' = y\) with \(y(0) = 1\). The exact answer at \(t = 1\) is \(e\), so the error is easy to measure. The highlighted line is the whole method.
 
-```python
+```python {linenos=true, hl_lines=[6]}
 import math
 
 def euler(f, t, y, end, steps):

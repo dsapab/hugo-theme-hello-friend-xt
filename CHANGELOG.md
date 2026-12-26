@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026.12.26.00.19
+
+- **Breaking:** replace PrismJS with Chroma, Hugo's built-in highlighter, which colours code at build time. The JavaScript on every page drops from 183.8 KB to 2.0 KB (63.8 KB to 0.8 KB gzipped). Sites need no config change, but `.token` styles, `window.Prism`, the `line-numbers` class and `data-line` no longer work, code in raw HTML is no longer coloured, and `assets/js/prism.js` and `assets/css/prism.css` are gone. See [Migrating from Prism](docs/content-features.md#migrating-from-prism)
+- Code blocks now follow light and dark mode instead of always being dark. Their colours are CSS custom properties
+- Style line numbers and highlighted lines, which come from Hugo's own `linenos` and `hl_lines` options
+- Fix blocks without a language, and Mermaid diagrams, which had no background when the theme toggle was off
+
 ## 2026.12.23.23.05
 
 - Add equations: LaTeX becomes MathML at build time, with no JavaScript or CDN. Sites opt in with Goldmark's passthrough extension (see [Content features](docs/content-features.md#equations)). **Sites that already enable passthrough for client-side KaTeX or MathJax now get MathML instead.** The docs show how to keep the old behaviour

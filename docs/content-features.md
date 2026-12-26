@@ -30,13 +30,52 @@ Example:
 
 ## Code highlighting
 
-The theme uses [PrismJS](https://prismjs.com) for syntax highlighting. Wrap code blocks in fenced Markdown with a language tag:
+Hugo's built-in highlighter, [Chroma](https://gohugo.io/content-management/syntax-highlighting/), colours code while it builds the site, so pages need no JavaScript for it. You don't need to change your site config. Wrap code blocks in fenced Markdown with a [supported language](https://gohugo.io/content-management/syntax-highlighting/#languages):
 
 ````markdown
 ```html
 <!-- your code here -->
 ```
 ````
+
+Hovering over a block shows its language. Add options after the language for line numbers and highlighted lines:
+
+````markdown
+```python {linenos=true, hl_lines=[2, "4-5"]}
+# your code here
+```
+````
+
+Hugo's `highlight` shortcode takes the [same options](https://gohugo.io/functions/transform/highlight/#options). The theme always uses CSS classes, so `noClasses` and `style` have no effect.
+
+### Changing the colours
+
+The colours follow the light and dark modes. To change them, redefine the custom properties listed at the top of [`chroma.css`](../assets/css/chroma.css) in a stylesheet loaded through `params.customCSS`:
+
+```css
+:root {
+  --light-code-keyword: #a626a4;
+  --dark-code-keyword: #c678dd;
+}
+```
+
+### Migrating from Prism
+
+The theme used PrismJS until December 2026. Most sites only see new colours. Check these if you customised it:
+
+| Before | Now |
+|---|---|
+| CSS for `.token.keyword`, `.token.string` and other `.token` classes | The custom properties above, or Chroma's short classes such as `.chroma .k`. Run `hugo gen chromastyles --style=github` to list them |
+| CSS for `pre[class*="language-"]` | `pre.chroma`, or `pre` to include blocks without a language |
+| CSS for `.code-toolbar` and `.toolbar-item` | `.highlight` for the block, `.highlight code[data-lang]::after` for the language label |
+| `line-numbers` class | `{linenos=true}` |
+| `data-line` attribute | `{hl_lines=[2, "4-5"]}` |
+| Scripts that use `window.Prism` | Load your own copy of Prism through `params.customJS` |
+| Your own copy of `javascript.html` or `main.css` from the theme | Remove the lines that load `prism.js` and `prism.css`, and import `chroma.css` in `main.css` |
+| Code written as raw HTML, such as `<pre><code class="language-js">` | A fenced block or the `highlight` shortcode. Chroma does not colour raw HTML |
+| `markup` or `wasm` as a language | `html` or `wat` |
+
+Chroma does not support a few of Prism's languages, including Haml, Less and PureScript. Those blocks still appear, without colours.
 
 ## Mermaid diagrams
 

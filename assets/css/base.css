@@ -243,6 +243,16 @@ pre {
   border-radius: 8px;
   font-size: 0.95rem;
   overflow: auto;
+  /* Default */
+  background-color: var(--light-background-secondary);
+
+  @media (prefers-color-scheme: dark) {
+    background-color: var(--dark-background-secondary);
+  }
+
+  @media (prefers-color-scheme: light) {
+    background-color: var(--light-background-secondary);
+  }
 
   [data-theme=dark] & {
     background-color: var(--dark-background-secondary);
@@ -440,9 +450,4 @@ hr {
   background-attachment: fixed;
   background-size: cover;
   background-position: center center;
-}
-
-/* Prism JS Additionals */
-.highlight {
-  margin: 10px auto;
 }

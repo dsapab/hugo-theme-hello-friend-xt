@@ -1,0 +1,4 @@
+{{- /* Makes Chroma print CSS classes, which assets/css/chroma.css styles for light and dark
+       mode. Hugo's default is inline colours, and a theme can't change that through its own
+       hugo.toml: Hugo ignores a theme's markup settings unless the site opts in. */}}
+{{- (transform.HighlightCodeBlock . (dict "noClasses" false)).Wrapped -}}
