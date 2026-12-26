@@ -1,7 +1,12 @@
 # CHANGELOG
 
-## 2026.12.26.00.38
+## 2026.12.26.00.52
 
+- **Privacy:** `comments: false` in a post's front matter now turns off both Disqus and Utterances. Before, Disqus ignored the unquoted value and Utterances ignored the setting. **Posts that already set it lose their comments:** remove the line to keep them
+- Fix inline code, which had no background or padding
+- Fix the colours in `params.favicon.color`, which were ignored. Colour tags without a value are no longer printed
+- Remove the obsolete `X-UA-Compatible` and `noodp` meta tags, `shrink-to-fit`, and `font-display` outside `@font-face`
+- Point `theme.toml` at this repository, and add `SECURITY.md` with how to report a vulnerability
 - **Breaking:** replace PrismJS with Chroma, Hugo's built-in highlighter, which colours code at build time. The JavaScript on every page drops from 183.8 KB to 2.0 KB (63.8 KB to 0.8 KB gzipped). Sites need no config change, but `.token` styles, `window.Prism`, the `line-numbers` class and `data-line` no longer work, code in raw HTML is no longer coloured, and `assets/js/prism.js` and `assets/css/prism.css` are gone. See [Migrating from Prism](docs/content-features.md#migrating-from-prism)
 - Code blocks now follow light and dark mode instead of always being dark. Their colours are CSS custom properties
 - Style line numbers and highlighted lines, which come from Hugo's own `linenos` and `hl_lines` options

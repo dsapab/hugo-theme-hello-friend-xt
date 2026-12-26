@@ -13,3 +13,12 @@ Use [RealFaviconGenerator](https://realfavicongenerator.net/) to generate favico
 - `site.webmanifest`
 
 Every file is optional. The theme only emits `<link>` and `<meta>` tags for favicon files that exist in your site.
+
+Set the colours in your site config. The two `<meta>` tags are left out if they have no colour:
+
+```toml
+[params.favicon.color]
+  mask          = "#1b1c1d" # Safari pinned tab, used with safari-pinned-tab.svg
+  msapplication = "#1b1c1d" # Windows tile
+  theme         = "#1b1c1d" # Browser interface. params.themeColor overrides it
+```

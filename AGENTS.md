@@ -58,7 +58,7 @@ No package manager tracks these, so check them by hand. **The files in the repo 
 | normalize.css | 8.0.1, plus theme edits | `assets/css/normalize.css` | First line of the file | [npm](https://www.npmjs.com/package/normalize.css) |
 | Mermaid | 13.0.0 | Loaded from jsDelivr | Import URL in `layouts/_partials/javascript.html` | [mermaid-js/mermaid](https://github.com/mermaid-js/mermaid/releases) |
 | Hugo | v0.158.0 minimum | Not bundled | `min` in `hugo.toml` | [gohugoio/hugo](https://github.com/gohugoio/hugo/releases) |
-| GitHub Actions | Major version tags | `.github/workflows/` | `uses:` lines | Each action's releases |
+| GitHub Actions | Major version tags, on purpose | `.github/workflows/` | `uses:` lines | Each action's releases |
 
 Inter and flag-icons carry no readable version. The fonts and SVGs are unmodified, so their Git hashes match the upstream release they came from. Each pair below prints the same hash twice when the version is right:
 

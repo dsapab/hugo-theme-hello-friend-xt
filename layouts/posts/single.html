@@ -128,15 +128,16 @@
 
       {{ partial "pagination-single.html" . }}
 
-      {{ if .Site.Config.Services.Disqus.Shortname }}
-        {{ if not (eq .Params.Comments "false") }}
-          <div id="comments">
-            {{ partial "disqus.html" . }}
-          </div>
-        {{ end }}
+      {{- /* `comments: false` in the front matter arrives as a boolean, or as a string if quoted */}}
+      {{- $showComments := ne (printf "%v" .Params.Comments) "false" }}
+
+      {{ if and $showComments .Site.Config.Services.Disqus.Shortname }}
+        <div id="comments">
+          {{ partial "disqus.html" . }}
+        </div>
       {{ end }}
 
-      {{ if .Site.Params.Utterances.Repository }}
+      {{ if and $showComments .Site.Params.Utterances.Repository }}
       <script src="https://utteranc.es/client.js"
               repo="{{ .Site.Params.Utterances.Repository }}"
               {{ if .Site.Params.Utterances.Label }}label="{{ .Site.Params.Utterances.Label }}"{{ end }}
