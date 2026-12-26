@@ -1,0 +1,234 @@
+/*
+ * Code blocks, highlighted at build time by Hugo's Chroma.
+ *
+ * layouts/_markup/render-codeblock.html and layouts/_shortcodes/highlight.html make
+ * Chroma print the classes used here, whatever the site's markup settings are.
+ * To list every class: hugo gen chromastyles --style=github
+ */
+
+/*
+ * Syntax colours. They live here and not in variables.css so that sites with their
+ * own copy of variables.css still get them. That file loads later, so it can
+ * redefine them.
+ */
+:root {
+  --light-code-text: var(--light-color);
+  --light-code-comment: #5c5c66;
+  --light-code-keyword: #a81c3a;
+  --light-code-string: #1a5f34;
+  --light-code-number: #0a4fa3;
+  --light-code-function: #5f35ac;
+  --light-code-name: #853a00;
+  --light-code-deleted: #a81c3a;
+  --light-code-highlight: #d5d7de;
+
+  --dark-code-text: #dcdce2;
+  --dark-code-comment: #b0b2ba;
+  --dark-code-keyword: #f9ed99;
+  --dark-code-string: #b9cc8c;
+  --dark-code-number: #f5ac90;
+  --dark-code-function: #a3cbf2;
+  --dark-code-name: #e3c08f;
+  --dark-code-deleted: #ffb0a8;
+  --dark-code-highlight: #2c2e33;
+}
+
+/* .code-inline is what the highlight shortcode prints with hl_inline=true */
+.chroma,
+.code-inline {
+  /* Default */
+  --code-text: var(--light-code-text);
+  --code-comment: var(--light-code-comment);
+  --code-keyword: var(--light-code-keyword);
+  --code-string: var(--light-code-string);
+  --code-number: var(--light-code-number);
+  --code-function: var(--light-code-function);
+  --code-name: var(--light-code-name);
+  --code-deleted: var(--light-code-deleted);
+  --code-highlight: var(--light-code-highlight);
+
+  @media (prefers-color-scheme: dark) {
+    --code-text: var(--dark-code-text);
+    --code-comment: var(--dark-code-comment);
+    --code-keyword: var(--dark-code-keyword);
+    --code-string: var(--dark-code-string);
+    --code-number: var(--dark-code-number);
+    --code-function: var(--dark-code-function);
+    --code-name: var(--dark-code-name);
+    --code-deleted: var(--dark-code-deleted);
+    --code-highlight: var(--dark-code-highlight);
+  }
+
+  @media (prefers-color-scheme: light) {
+    --code-text: var(--light-code-text);
+    --code-comment: var(--light-code-comment);
+    --code-keyword: var(--light-code-keyword);
+    --code-string: var(--light-code-string);
+    --code-number: var(--light-code-number);
+    --code-function: var(--light-code-function);
+    --code-name: var(--light-code-name);
+    --code-deleted: var(--light-code-deleted);
+    --code-highlight: var(--light-code-highlight);
+  }
+
+  [data-theme=dark] & {
+    --code-text: var(--dark-code-text);
+    --code-comment: var(--dark-code-comment);
+    --code-keyword: var(--dark-code-keyword);
+    --code-string: var(--dark-code-string);
+    --code-number: var(--dark-code-number);
+    --code-function: var(--dark-code-function);
+    --code-name: var(--dark-code-name);
+    --code-deleted: var(--dark-code-deleted);
+    --code-highlight: var(--dark-code-highlight);
+  }
+
+  [data-theme=light] & {
+    --code-text: var(--light-code-text);
+    --code-comment: var(--light-code-comment);
+    --code-keyword: var(--light-code-keyword);
+    --code-string: var(--light-code-string);
+    --code-number: var(--light-code-number);
+    --code-function: var(--light-code-function);
+    --code-name: var(--light-code-name);
+    --code-deleted: var(--light-code-deleted);
+    --code-highlight: var(--light-code-highlight);
+  }
+
+  color: var(--code-text);
+
+  /* Comments and preprocessor lines */
+  .c, .ch, .cm, .c1, .cs, .cp, .cpf { color: var(--code-comment); }
+
+  /* Keywords, types and word operators */
+  .k, .kd, .kn, .kp, .kr, .kt, .ow { color: var(--code-keyword); }
+
+  /* Strings, and added lines in diffs */
+  .s, .sa, .sb, .sc, .dl, .sd, .s2, .se, .sh, .si, .sx, .sr, .s1, .ss, .gi { color: var(--code-string); }
+
+  /* Numbers and constants */
+  .m, .mb, .mf, .mh, .mi, .il, .mo, .kc, .no { color: var(--code-number); }
+
+  /* Functions, classes, decorators and builtins */
+  .nf, .fm, .nc, .nd, .nb, .bp { color: var(--code-function); }
+
+  /* Tags, attributes, variables and labels */
+  .nt, .na, .nv, .vc, .vg, .vi, .vm, .nl, .ni { color: var(--code-name); }
+
+  /* Diffs and markup */
+  .gd { color: var(--code-deleted); }
+  .gh, .gu, .gs { font-weight: bold; }
+  .ge { font-style: italic; }
+  .gl { text-decoration: underline; }
+}
+
+/* The language label is placed against this box, so it stays put when the code scrolls */
+.highlight {
+  position: relative;
+  margin: 10px auto;
+}
+
+.chroma {
+  line-height: 1.5;
+  tab-size: 4;
+
+  code {
+    display: block;
+    /* Scroll long lines on phones too. Wrapping them would misalign the line numbers */
+    white-space: pre;
+    /* As wide as the longest line, so highlighted lines don't stop short when scrolling */
+    width: max-content;
+    min-width: 100%;
+    font-family: Consolas, Monaco, "Andale Mono", "Ubuntu Mono", monospace;
+  }
+
+  .line {
+    display: flex;
+  }
+
+  .hl {
+    background-color: var(--code-highlight);
+  }
+
+  .ln,
+  .lnt {
+    padding-right: 1em;
+    color: var(--code-comment);
+    text-align: right;
+    user-select: none;
+  }
+
+  .lnt {
+    display: block;
+  }
+
+  .lnlinks {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+/* Language name, shown on hover or keyboard focus */
+.highlight code[data-lang]::after {
+  content: attr(data-lang);
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  padding: 0 6px;
+  border-radius: 5px;
+  background-color: var(--code-highlight);
+  font-size: 0.8em;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+  pointer-events: none;
+}
+
+.highlight:hover code[data-lang]::after,
+.highlight:focus-within code[data-lang]::after {
+  opacity: 1;
+}
+
+/*
+ * linenos=table puts the numbers and the code in two cells. Lay them out with flex so
+ * only the code scrolls, and undo tables.css, which needs the longer selectors.
+ */
+.highlight .chroma .lntable {
+  &,
+  tbody,
+  tr {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    margin: 0;
+    border: 0;
+    font-size: inherit;
+  }
+
+  .lntd {
+    display: flex;
+    padding: 0;
+    border: 0;
+  }
+
+  .lntd:last-child {
+    flex: 1;
+    min-width: 0;
+  }
+
+  pre {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+  }
+
+  .lntd:first-child pre {
+    padding-right: 0;
+    border-radius: 8px 0 0 8px;
+  }
+
+  .lntd:last-child pre {
+    padding-left: 0;
+    border-radius: 0 8px 8px 0;
+  }
+}

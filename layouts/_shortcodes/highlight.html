@@ -1,0 +1,5 @@
+{{- /* Hugo's own highlight shortcode, but with CSS classes instead of inline colours.
+       See _markup/render-codeblock.html. */}}
+{{- $opts := "noClasses=false" }}
+{{- with .Get 1 }}{{ $opts = printf "%s,%s" . $opts }}{{ end }}
+{{- transform.Highlight (trim .InnerDeindent "\n\r") (.Get 0) $opts -}}

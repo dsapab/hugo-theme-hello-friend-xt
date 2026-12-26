@@ -32,7 +32,8 @@ A new Hugo release can break the "latest" build without any change in this repos
 | Mermaid, cover image and caption | [Königsberg bridges](../exampleSite/content/posts/konigsberg-bridges.md) |
 | Table of contents, footnotes, block and inline equations | [Basel problem](../exampleSite/content/posts/basel-problem.md) |
 | Links between posts with `ref` | [Euler's identity](../exampleSite/content/posts/eulers-identity.md) |
-| Code highlighting | [Euler's method](../exampleSite/content/posts/eulers-method.md), [Getting started](../exampleSite/content/posts/getting-started.md) |
+| Code highlighting, line numbers and a highlighted line | [Euler's method](../exampleSite/content/posts/eulers-method.md) |
+| Code highlighting in other languages | [Getting started](../exampleSite/content/posts/getting-started.md) |
 | `image` shortcode (left, centre, right, `style`) | [Corners, edges and faces](../exampleSite/content/posts/polyhedron-formula.md) |
 | Audio player | [Musical intervals](../exampleSite/content/posts/theory-of-music.md) |
 | Blockquotes, nested lists, emoji | [Letters to a princess](../exampleSite/content/posts/letters-to-a-princess.md) |
@@ -48,4 +49,5 @@ A new Hugo release can break the "latest" build without any change in this repos
 - Widths around 375, 684, 900 and 1280px
 - Menu and submenu links, opened from a post in each language
 - No 404s for images or audio in the network tab, and the audio plays
-- Equations and Mermaid diagrams are readable in both modes
+- Code blocks, equations and Mermaid diagrams are readable in both modes
+- Long lines of code scroll inside their block, and hovering over a block shows its language

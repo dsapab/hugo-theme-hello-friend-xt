@@ -34,7 +34,7 @@ Upstream is no longer actively maintained, so this repository was detached from 
 
 - Dark and light theming following OS `prefers-color-scheme`, with an optional manual toggle
 - [Inter font](https://rsms.me/inter/) by Rasmus Andersson, bundled and fingerprinted
-- Code highlighting via [PrismJS](https://prismjs.com) and Mermaid diagrams
+- Code highlighting at build time with [Chroma](https://gohugo.io/content-management/syntax-highlighting/), without JavaScript, and Mermaid diagrams
 - LaTeX equations rendered as MathML at build time, with no JavaScript
 - Plain CSS bundled by Hugo's `css.Build` (no Sass, Node, or Hugo Extended required)
 - Responsive layout

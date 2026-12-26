@@ -1,7 +1,11 @@
 # CHANGELOG
 
-## 2026.12.26.00.16
+## 2026.12.26.00.38
 
+- **Breaking:** replace PrismJS with Chroma, Hugo's built-in highlighter, which colours code at build time. The JavaScript on every page drops from 183.8 KB to 2.0 KB (63.8 KB to 0.8 KB gzipped). Sites need no config change, but `.token` styles, `window.Prism`, the `line-numbers` class and `data-line` no longer work, code in raw HTML is no longer coloured, and `assets/js/prism.js` and `assets/css/prism.css` are gone. See [Migrating from Prism](docs/content-features.md#migrating-from-prism)
+- Code blocks now follow light and dark mode instead of always being dark. Their colours are CSS custom properties
+- Style line numbers and highlighted lines, which come from Hugo's own `linenos` and `hl_lines` options
+- Fix blocks without a language, and Mermaid diagrams, which had no background when the theme toggle was off
 - **Security:** escape the contents of `mermaid` code blocks. Raw HTML in a diagram, including `<script>`, reached the page and the RSS feed even when Goldmark's `unsafe` option was off. Diagrams that use `<br/>` in labels still work
 - **Security:** pin Mermaid to 13.0.0. Pages with a diagram used to load whatever version was published last
 - Fix the RSS `<link>` in the page head, which broke when the site title contained double quotes

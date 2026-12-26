@@ -8,7 +8,7 @@ Styles live in `assets/css/` as plain CSS with native nesting. `assets/css/main.
 
 A few things to keep in mind:
 
-- Colours and sizes are CSS custom properties in `assets/css/variables.css`.
+- Colours and sizes are CSS custom properties in `assets/css/variables.css`. The syntax colours are in `assets/css/chroma.css`.
 - To change colours in your own site, load a stylesheet through `params.customCSS` that redefines them:
 
   ```css
@@ -35,7 +35,7 @@ A themed rule therefore needs a default, both media queries, and both `[data-the
 
 - Inter fonts live in `assets/fonts/` and are published with fingerprinted names.
 - Flag icons (`assets/css/flag-icons.css`) are a separate CSS bundle loaded only on translated pages.
-- Scripts live in `assets/js/` (`main.js`, `menu.js`, and vendored `prism.js`). New scripts must be added to the `slice` in `layouts/_partials/javascript.html`.
+- Scripts live in `assets/js/` (`main.js` and `menu.js`). New scripts must be added to the `slice` in `layouts/_partials/javascript.html`.
 
 ## Previewing changes locally
 
