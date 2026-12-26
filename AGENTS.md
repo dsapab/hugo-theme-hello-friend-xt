@@ -144,6 +144,8 @@ Sites override the theme's templates by path and set its `params`. Renaming or r
    git switch dev && git pull --ff-only && git merge --ff-only origin/main && git push
    ```
 
+- **CI is required.** `dev` and `main` only accept changes that pass both CI checks, `Hugo v0.158.0` and `Hugo latest`. Before bringing `dev` level with `main`, wait for CI to pass on `main`. When the minimum Hugo version changes, so does the first check's name: update it in the `main` and `dev checks` rulesets on GitHub, or PRs will wait forever.
+- **Direct pushes to `dev`** are possible for repo admins, who can bypass the checks there. Use them only for typos and small docs edits. Templates, CSS, JavaScript and workflows need a PR. Never use the bypass to merge a PR with failing CI.
 - `main` only accepts signed commits. GitHub signs squash merges, but sign anything you push straight to `dev`.
 - When a PR has several commits, its title becomes the squashed commit message. Start it with a prefix such as `feat:`, `fix:`, `docs:`, `ci:` or `exampleSite:`.
 - `upstream-sync` mirrors the original theme. Never commit to it. Cherry-pick from it into a branch from `dev`.
