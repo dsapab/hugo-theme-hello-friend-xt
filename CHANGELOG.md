@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 2026.12.26.00.16
+
+- **Security:** escape the contents of `mermaid` code blocks. Raw HTML in a diagram, including `<script>`, reached the page and the RSS feed even when Goldmark's `unsafe` option was off. Diagrams that use `<br/>` in labels still work
+- **Security:** pin Mermaid to 13.0.0. Pages with a diagram used to load whatever version was published last
+- Fix the RSS `<link>` in the page head, which broke when the site title contained double quotes
+- Update the Inter fonts from 3.19 to 4.1. The file names and weights are the same, but some letter shapes and spacing change slightly
+- Fix the Ukrainian flag, which pointed to a file that doesn't exist, and add the missing flag for Lombard
+- Add `THIRD_PARTY_LICENSES.md` with the licences of the bundled libraries, and the Inter licence next to its fonts. `AGENTS.md` now lists every external library with its version and how to verify it
+- Remove the unused `.eslintrc.yml`, and update the `extra-head.html` path in `.gitignore` to the `_partials` folder
+
 ## 2026.12.23.23.05
 
 - Add equations: LaTeX becomes MathML at build time, with no JavaScript or CDN. Sites opt in with Goldmark's passthrough extension (see [Content features](docs/content-features.md#equations)). **Sites that already enable passthrough for client-side KaTeX or MathJax now get MathML instead.** The docs show how to keep the old behaviour

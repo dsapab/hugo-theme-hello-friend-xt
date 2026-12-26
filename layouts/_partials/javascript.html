@@ -12,7 +12,8 @@
 
 {{ if .Page.Store.Get "hasMermaid" }}
 <script type="module">
-    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.esm.min.mjs";
+    // Pinned, so a new Mermaid release can't change sites on its own. Check its advisories when updating.
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@13.0.0/dist/mermaid.esm.min.mjs";
     // main.js sets data-theme when the toggle is on. Without it, follow the OS.
     const theme = document.documentElement.dataset.theme;
     const isDark = theme ? theme === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
