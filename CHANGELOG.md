@@ -1,7 +1,8 @@
 # CHANGELOG
 
-## 2026.12.26.00.52
+## 2026.12.26.01.00
 
+- Add `params.stickyHeader`, off by default, which keeps the header visible while scrolling. Anchor links stop below the header. If your header is taller than usual, raise the `--sticky-header-offset` CSS custom property
 - **Privacy:** `comments: false` in a post's front matter now turns off both Disqus and Utterances. Before, Disqus ignored the unquoted value and Utterances ignored the setting. **Posts that already set it lose their comments:** remove the line to keep them
 - Fix inline code, which had no background or padding
 - Fix the colours in `params.favicon.color`, which were ignored. Colour tags without a value are no longer printed

@@ -30,6 +30,9 @@
   /* Content */
   --max-width: 860px;
 
+  /* Space above anchor targets when params.stickyHeader is on */
+  --sticky-header-offset: 100px;
+
   /* Breakpoints for JavaScript (read with getComputedStyle) */
   --phoneWidth: (max-width: 684px);
   --tabletWidth: (max-width: 900px);

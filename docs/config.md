@@ -29,6 +29,9 @@ theme   = "hello-friend-xt"
   # Enable light/dark theme toggle (off by default; follows OS prefers-color-scheme)
   enableThemeToggle = false
 
+  # Keep the header visible while scrolling (off by default)
+  stickyHeader = false
+
   # Enable sharing buttons
   enableSharingButtons = true
 

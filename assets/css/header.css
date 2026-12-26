@@ -24,6 +24,18 @@
   }
 }
 
+/* params.stickyHeader */
+.header--sticky {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+/* Keep the targets of anchor links clear of the sticky header */
+html:has(.header--sticky) {
+  scroll-padding-top: var(--sticky-header-offset);
+}
+
 .header__right {
   display: flex;
   flex-direction: row;
