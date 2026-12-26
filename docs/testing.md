@@ -40,13 +40,13 @@ A new Hugo release can break the "latest" build without any change in this repos
 | Pagination and year groups | Posts list (3 pages in English, 2 in Italian) |
 | Languages and flags | Four posts are also in Italian. The rest show a page without translations |
 | Submenu and plain pages | About |
-| Theme toggle, sharing buttons, social icons, reading time | On across the demo |
-| Sticky header, Disqus, Utterances, Google Analytics, Plausible, portrait, background image, git info, custom CSS and JS | `config.all-options.toml`, build only |
+| Theme toggle, sticky header, sharing buttons, social icons, reading time | On across the demo |
+| Disqus, Utterances, Google Analytics, Plausible, portrait, background image, git info, custom CSS and JS | `config.all-options.toml`, build only |
 
 ## Browser checks
 
 - Light and dark mode, with the theme toggle on and off (`HUGO_PARAMS_ENABLETHEMETOGGLE=false make serve`)
-- Sticky header (`HUGO_PARAMS_STICKYHEADER=true make serve`): table of contents and footnote links stop below the header, and the mobile menu opens while scrolled
+- Sticky header, on by default in the demo (`HUGO_PARAMS_STICKYHEADER=false make serve` turns it off): table of contents and footnote links stop below the header, and the mobile menu opens while scrolled
 - Widths around 375, 684, 900 and 1280px
 - Menu and submenu links, opened from a post in each language
 - No 404s for images or audio in the network tab, and the audio plays

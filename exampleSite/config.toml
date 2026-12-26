@@ -80,7 +80,7 @@ disableHugoGeneratorInject = false
   enableThemeToggle = true
 
   # Keep the header visible while scrolling (off by default)
-  # stickyHeader = true
+  stickyHeader = true
 
   # Sharing buttons. Generate button HTML at https://sharingbuttons.io
   # and override layouts/_partials/sharing-buttons.html in your site.
