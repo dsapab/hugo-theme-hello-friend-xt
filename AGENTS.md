@@ -16,6 +16,7 @@ Hugo theme, plain CSS and vanilla JS. There is no Sass, Node or package manager:
 | `layouts/_partials/javascript.html` | Concatenates, minifies and fingerprints the JS |
 | `i18n/` | UI strings, one file per language |
 | `data/langFlags.yaml` | Maps each language to its flag in `static/flags/` |
+| `THIRD_PARTY_LICENSES.md` | Licences of the bundled libraries |
 | `archetypes/` | Front matter for `hugo new` |
 | `images/` | Screenshots in the format the Hugo themes site expects |
 | `exampleSite/` | Demo and test site |
@@ -44,6 +45,37 @@ Your local check only covers the Hugo you have installed, so don't use template 
 There are no other automated tests, and do not add test scripts or tools. The build does not catch wrong menu URLs or missing images and audio. For visual changes, follow the browser checks in `docs/testing.md`.
 
 A new feature needs an example in an `exampleSite` post, or an entry in `exampleSite/config.all-options.toml` if the demo leaves it off. Add it to the coverage table in `docs/testing.md`. Posts about Euler must cite sources you have opened and checked.
+
+## External libraries and tools
+
+No package manager tracks these, so check them by hand. **The files in the repo win over this table.** Before you rely on a version or update one, confirm it with the "Real version" column, and correct the table if it is wrong.
+
+| Dependency | Version | Where | Real version | Latest |
+|---|---|---|---|---|
+| Inter (font) | 4.1 | `assets/fonts/` | Compare hashes, see below | [rsms/inter](https://github.com/rsms/inter/releases) |
+| flag-icons | 6.7.0 | `static/flags/`, `assets/css/flag-icons.css` | Compare hashes, see below | [lipis/flag-icons](https://github.com/lipis/flag-icons/releases) |
+| PrismJS | 1.30.0 | `assets/js/prism.js`, `assets/css/prism.css` | First line of each file | [PrismJS/prism](https://github.com/PrismJS/prism/releases) |
+| normalize.css | 8.0.1, plus theme edits | `assets/css/normalize.css` | First line of the file | [npm](https://www.npmjs.com/package/normalize.css) |
+| Mermaid | 13.0.0 | Loaded from jsDelivr | Import URL in `layouts/_partials/javascript.html` | [mermaid-js/mermaid](https://github.com/mermaid-js/mermaid/releases) |
+| Hugo | v0.158.0 minimum | Not bundled | `min` in `hugo.toml` | [gohugoio/hugo](https://github.com/gohugoio/hugo/releases) |
+| GitHub Actions | Major version tags | `.github/workflows/` | `uses:` lines | Each action's releases |
+
+Inter and flag-icons carry no readable version. The fonts and SVGs are unmodified, so their Git hashes match the upstream release they came from. Each pair below prints the same hash twice when the version is right:
+
+```bash
+git hash-object assets/fonts/Inter-Regular.woff2
+curl -fsSL https://raw.githubusercontent.com/rsms/inter/v4.1/docs/font-files/Inter-Regular.woff2 | git hash-object --stdin
+
+# The whole folder, as last committed: many flags are identical across releases, so one file proves nothing
+git rev-parse HEAD:static/flags
+gh api repos/lipis/flag-icons/git/trees/v6.7.0 --jq '.tree[] | select(.path == "flags").sha'
+```
+
+When you update one:
+
+- Check its security advisories, and replace all of its files from the same release.
+- Update this table and `CHANGELOG.md`, and `THIRD_PARTY_LICENSES.md` if the licence or file paths changed.
+- Run `make -C exampleSite check`, then the browser checks in `docs/testing.md`.
 
 ## Gotchas
 

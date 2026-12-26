@@ -150,4 +150,4 @@ The [example site](exampleSite/) is also the theme's test site. Run `make check`
 
 ## Licence
 
-The theme is released under the [MIT License](LICENSE.md). Check the [original theme licence](https://github.com/rhazdon/hugo-theme-hello-friend-ng/blob/master/LICENSE.md) for additional licensing information.
+The theme is released under the [MIT License](LICENSE.md). Check the [original theme licence](https://github.com/rhazdon/hugo-theme-hello-friend-ng/blob/master/LICENSE.md) for additional licensing information. The bundled fonts and libraries keep their own licences, listed in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
