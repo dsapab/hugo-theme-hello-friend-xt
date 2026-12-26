@@ -7,6 +7,7 @@
 - [Equations](#equations)
 - [Audio support](#audio-support)
 - [Cover images](#cover-images)
+- [Comments](#comments)
 - [Social icons](#social-icons)
 
 ## Built-in shortcodes
@@ -138,6 +139,14 @@ coverCaption: "Image credit to [Author](https://example.com/)"
 ```
 
 `cover` is resolved through Hugo's `absURL`, and the image `alt` attribute uses the page title. Leave out the leading slash here too, and in `images`, for the same reason.
+
+## Comments
+
+Posts show comments when the site config sets up Disqus (`services.disqus.shortname`) or Utterances (`params.utterances`). To turn them off for one post, so that it loads nothing from either service, add this to its front matter:
+
+```yaml
+comments: false
+```
 
 ## Social icons
 
