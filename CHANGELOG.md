@@ -1,11 +1,18 @@
 # CHANGELOG
 
-## 2026.12.26.00.19
+## 2026.12.26.00.38
 
 - **Breaking:** replace PrismJS with Chroma, Hugo's built-in highlighter, which colours code at build time. The JavaScript on every page drops from 183.8 KB to 2.0 KB (63.8 KB to 0.8 KB gzipped). Sites need no config change, but `.token` styles, `window.Prism`, the `line-numbers` class and `data-line` no longer work, code in raw HTML is no longer coloured, and `assets/js/prism.js` and `assets/css/prism.css` are gone. See [Migrating from Prism](docs/content-features.md#migrating-from-prism)
 - Code blocks now follow light and dark mode instead of always being dark. Their colours are CSS custom properties
 - Style line numbers and highlighted lines, which come from Hugo's own `linenos` and `hl_lines` options
 - Fix blocks without a language, and Mermaid diagrams, which had no background when the theme toggle was off
+- **Security:** escape the contents of `mermaid` code blocks. Raw HTML in a diagram, including `<script>`, reached the page and the RSS feed even when Goldmark's `unsafe` option was off. Diagrams that use `<br/>` in labels still work
+- **Security:** pin Mermaid to 13.0.0. Pages with a diagram used to load whatever version was published last
+- Fix the RSS `<link>` in the page head, which broke when the site title contained double quotes
+- Update the Inter fonts from 3.19 to 4.1. The file names and weights are the same, but some letter shapes and spacing change slightly
+- Fix the Ukrainian flag, which pointed to a file that doesn't exist, and add the missing flag for Lombard
+- Add `THIRD_PARTY_LICENSES.md` with the licences of the bundled libraries, and the Inter licence next to its fonts. `AGENTS.md` now lists every external library with its version and how to verify it
+- Remove the unused `.eslintrc.yml`, and update the `extra-head.html` path in `.gitignore` to the `_partials` folder
 
 ## 2026.12.23.23.05
 
